@@ -1,9 +1,11 @@
 // Base URL backend. Bisa dioverride lewat frontend/.env -> VITE_API_BASE_URL.
-const RAW_URL = 
+// Default 8080 harus SAMA dengan port yang dipakai run_server (./run_server.ps1 -Port 8080).
+const RAW_BASE_URL =
   (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_API_BASE_URL) ||
   (typeof process !== 'undefined' && process.env && process.env.VITE_API_BASE_URL) ||
   'http://localhost:8080/api';
-const BASE_URL = RAW_URL.replace(/\/+$/, '');
+
+const BASE_URL = RAW_BASE_URL.replace(/\/+$/, '');
 
 async function request(endpoint, options = {}) {
   const url = `${BASE_URL}${endpoint}`;
@@ -28,10 +30,9 @@ async function request(endpoint, options = {}) {
     }
     return data;
   } catch (err) {
-    if (err.name === 'TypeError') {
+    if (err.name === 'TypeError' && err.message.includes('fetch')) {
       const connError = new Error(
-        `Tidak dapat terhubung ke Backend Server Java di ${BASE_URL}. ` +
-        'Pastikan server sudah jalan (./run_server.ps1 atau npm run backend) dan port-nya sama dengan VITE_API_BASE_URL.'
+        `Tidak dapat terhubung ke Backend Server Java (${BASE_URL}). Pastikan server backend telah aktif (./run_server.sh atau npm run backend).`
       );
       connError.status = 503;
       connError.pesan = connError.message;
