@@ -21,8 +21,8 @@ if %ERRORLEVEL% neq 0 (
 REM Jika folder out belum ada atau belum dicompile, compile dulu
 if not exist "out\sipinjam\uji\UjiSkenario.class" (
     echo Menyiapkan dan mengompilasi program uji...
-    call build.bat
-    if %ERRORLEVEL% neq 0 (
+    call build.bat --no-pause
+    if !ERRORLEVEL! neq 0 (
         echo [ERROR] Gagal mengompilasi!
         pause
         exit /b 1

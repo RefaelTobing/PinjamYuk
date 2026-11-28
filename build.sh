@@ -2,10 +2,10 @@
 # Membangun SIPINJAM (PinjamYuk) menjadi berkas jar. Jalankan dari folder proyek.
 set -e
 
-# Target bytecode 17 agar jar bisa dijalankan di JDK 17, 21, dan 25 sekaligus.
-# Tanpa --release, jar hasil build di JDK 25 tidak bisa dibuka di JDK 17/21
-# (UnsupportedClassVersionError).
-RELEASE=17
+# Target bytecode 11 agar jar bisa dijalankan di JDK 11, 17, 21, dan 25 sekaligus.
+# Tanpa --release, jar hasil build di JDK 25/26 tidak bisa dibuka di JDK 17/21
+# (UnsupportedClassVersionError). Samakan dengan build.bat di Windows.
+RELEASE=11
 
 rm -rf out
 mkdir -p out

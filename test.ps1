@@ -14,7 +14,7 @@ if (-not (Get-Command java -ErrorAction SilentlyContinue)) {
 
 if (-not (Test-Path "out\sipinjam\uji\UjiSkenario.class")) {
     Write-Host "Mengompilasi project terlebih dahulu..." -ForegroundColor Yellow
-    & .\build.bat
+    & .\build.bat --no-pause
 }
 
 Write-Host "`nMenjalankan Uji Skenario...`n" -ForegroundColor Green

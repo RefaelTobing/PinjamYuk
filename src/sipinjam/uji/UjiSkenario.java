@@ -2,6 +2,7 @@ package sipinjam.uji;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -11,6 +12,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 import sipinjam.KonteksAplikasi;
 import sipinjam.exception.AksesDitolakException;
@@ -451,9 +453,11 @@ public class UjiSkenario {
         Path rusak = Paths.get(folder + "-rusak");
         hapusFolder(rusak);
         Files.createDirectories(rusak);
-        for (Path berkas : Files.newDirectoryStream(asal)) {
-            Files.copy(berkas, rusak.resolve(berkas.getFileName().toString()),
-                    java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        try (DirectoryStream<Path> aliran = Files.newDirectoryStream(asal)) {
+            for (Path berkas : aliran) {
+                Files.copy(berkas, rusak.resolve(berkas.getFileName().toString()),
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
         }
         Files.write(rusak.resolve("booking_ruangan.txt"),
                 "\nbaris|rusak|tanpa|kolom\n".getBytes(StandardCharsets.UTF_8),
@@ -516,8 +520,12 @@ public class UjiSkenario {
             return;
         }
         List<Path> semua = new ArrayList<Path>();
-        for (Path p : (Iterable<Path>) Files.walk(folder)::iterator) {
-            semua.add(p);
+        // Stream harus ditutup: di Windows, handle folder yang masih terbuka
+        // membuat Files.deleteIfExists gagal (file/folder sedang dipakai).
+        try (Stream<Path> aliran = Files.walk(folder)) {
+            for (Path p : (Iterable<Path>) aliran::iterator) {
+                semua.add(p);
+            }
         }
         java.util.Collections.sort(semua, java.util.Collections.reverseOrder());
         for (Path p : semua) {

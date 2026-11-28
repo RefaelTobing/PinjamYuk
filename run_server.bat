@@ -91,7 +91,16 @@ if not exist sources.txt (
     exit /b 1
 )
 
-javac -encoding UTF-8 -d out @sources.txt
+REM Target bytecode 11 supaya hasil kompilasi tetap portabel antar versi JDK.
+set "JAVAC_FULL=0"
+for /f "tokens=2" %%V in ('javac -version 2^>^&1') do set "JAVAC_FULL=%%V"
+set "JAVAC_MAJOR=0"
+for /f "tokens=1 delims=." %%V in ("!JAVAC_FULL!") do set "JAVAC_MAJOR=%%V"
+if "!JAVAC_MAJOR!"=="1" set "JAVAC_MAJOR=8"
+set "RELEASE_FLAG="
+if !JAVAC_MAJOR! GEQ 11 set "RELEASE_FLAG=--release 11"
+
+javac !RELEASE_FLAG! -encoding UTF-8 -d out @sources.txt
 set COMPILE_STATUS=!ERRORLEVEL!
 if exist sources.txt del /q sources.txt
 

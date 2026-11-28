@@ -78,9 +78,16 @@ $sourceLines | Out-File -FilePath $sourcesFile -Encoding ascii
 
 Write-Host ("  {0} berkas .java -> {1}" -f $javaFiles.Count, $outDir) -ForegroundColor Cyan
 
+# Target bytecode 11 supaya hasil kompilasi tetap portabel antar versi JDK.
+$javacVersion = (& javac -version 2>&1 | Out-String)
+$javacMajor = 0
+if ($javacVersion -match 'javac (\d+)') { $javacMajor = [int]$Matches[1] }
+$releaseArgs = @()
+if ($javacMajor -ge 11) { $releaseArgs = @("--release", "11") }
+
 # Setiap argumen dikirim sebagai elemen terpisah (array), bukan satu string
 # command, supaya spasi di dalam path tidak dipecah.
-& javac "-encoding" "UTF-8" "-d" $outDir "@$sourcesFile"
+& javac @releaseArgs "-encoding" "UTF-8" "-d" $outDir "@$sourcesFile"
 $compileExit = $LASTEXITCODE
 
 if (Test-Path -LiteralPath $sourcesFile) {

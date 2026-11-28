@@ -14,19 +14,44 @@ if (-not (Get-Command npm -ErrorAction SilentlyContinue)) {
     Write-Host "============================================================" -ForegroundColor Red
     Write-Host "[ERROR] 'npm' / Node.js tidak ditemukan di komputer Anda!" -ForegroundColor Red
     Write-Host "Silakan unduh dan pasang Node.js di: https://nodejs.org/" -ForegroundColor Yellow
+    Write-Host "(pilih versi LTS, minimal Node 20.19)" -ForegroundColor Yellow
     Write-Host "============================================================" -ForegroundColor Red
     Read-Host "Tekan Enter untuk keluar..."
     exit 1
 }
 
-if (-not (Test-Path "node_modules")) {
+# node_modules bersifat platform-specific (berisi binary native .node).
+# Kalau folder proyek disalin dari Linux/macOS, node_modules lama TIDAK
+# bisa dipakai di Windows. Deteksi lalu pasang ulang otomatis.
+$perluInstall = $false
+if (-not (Test-Path "node_modules")) { $perluInstall = $true }
+
+$adaBinding = (Test-Path "node_modules\@rolldown\binding-win32-x64-msvc") -or
+              (Test-Path "node_modules\@rolldown\binding-win32-ia32-msvc") -or
+              (Test-Path "node_modules\@rolldown\binding-win32-arm64-msvc")
+if (-not $adaBinding) { $perluInstall = $true }
+
+if ($perluInstall) {
     Write-Host "============================================================" -ForegroundColor Cyan
-    Write-Host "  Folder node_modules belum ada." -ForegroundColor Cyan
-    Write-Host "  Mengunduh dan memasang dependensi frontend (npm install)..." -ForegroundColor Cyan
+    if (Test-Path "node_modules") {
+        Write-Host "  node_modules terdeteksi tidak cocok dengan Windows" -ForegroundColor Yellow
+        Write-Host "  (kemungkinan disalin dari Linux/macOS)." -ForegroundColor Yellow
+        Write-Host "  Memasang ulang dependensi frontend..." -ForegroundColor Cyan
+    } else {
+        Write-Host "  Folder node_modules belum ada." -ForegroundColor Cyan
+        Write-Host "  Mengunduh dan memasang dependensi frontend..." -ForegroundColor Cyan
+    }
     Write-Host "============================================================" -ForegroundColor Cyan
-    npm install
+
+    if (Test-Path "package-lock.json") {
+        npm ci
+    } else {
+        npm install
+    }
+
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "[ERROR] Gagal menjalankan npm install!" -ForegroundColor Red
+        Write-Host "[ERROR] Gagal memasang dependensi frontend!" -ForegroundColor Red
+        Write-Host "Coba hapus folder node_modules lalu jalankan ulang skrip ini." -ForegroundColor Yellow
         Read-Host "Tekan Enter untuk keluar..."
         exit $LASTEXITCODE
     }

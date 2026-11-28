@@ -15,7 +15,14 @@ done
 
 echo "Menyusun (compile) backend Java SIPINJAM..."
 mkdir -p out
-javac -encoding UTF-8 -d out $(find src -name "*.java")
+
+# Target bytecode 11 supaya hasil kompilasi tetap portabel antar versi JDK.
+JAVAC_MAJOR=$(javac -version 2>&1 | sed -E 's/^javac ([0-9]+).*/\1/')
+RELEASE_FLAG=""
+if [ "${JAVAC_MAJOR:-0}" -ge 11 ] 2>/dev/null; then
+    RELEASE_FLAG="--release 11"
+fi
+javac ${RELEASE_FLAG} -encoding UTF-8 -d out $(find src -name "*.java")
 
 echo "Menjalankan SIPINJAM Backend Server pada port ${PORT}..."
 exec java -cp out sipinjam.AplikasiServer --port "${PORT}" --data "${DATA_DIR}"

@@ -28,16 +28,24 @@ Data contoh dibuat otomatis saat aplikasi pertama kali dijalankan:
 | Mahasiswa | `mahasiswa` | `mahasiswa123` |
 | Mahasiswa kedua | `mahasiswa2` | `mahasiswa123` |
 
+## Prasyarat
+
+| Kebutuhan | Versi minimal | Cek dengan |
+| --- | --- | --- |
+| JDK (bukan hanya JRE) | Java 11 | `java -version` dan `javac -version` |
+| Node.js + npm | Node 20.19 / 22.12 | `node -v` dan `npm -v` |
+
+- Unduh JDK: <https://adoptium.net/>
+- Unduh Node.js LTS: <https://nodejs.org/>
+- Di Windows, pastikan opsi **Add to PATH** dicentang saat instalasi.
+
 ## Cara Menjalankan
 
-### Opsi 1: Arsitektur Client-Server Baru (Backend Java REST API + Frontend Web Reaktif)
+### Opsi 1: Arsitektur Client-Server (Backend Java REST API + Frontend Web Reaktif)
 
-1. **Jalankan Backend Server Java (Port 8080)**:
-   - **Linux / macOS**:
-     ```bash
-     ./run_server.sh
-     ```
-   - **Windows (Command Prompt / Double Click)**:
+1. **Jalankan Backend Server Java (Port 8080)**
+
+   - **Windows (Command Prompt / double click)**:
      ```cmd
      run_server.bat
      ```
@@ -45,56 +53,115 @@ Data contoh dibuat otomatis saat aplikasi pertama kali dijalankan:
      ```powershell
      .\run_server.ps1
      ```
-   *Health Check dapat diakses di: `http://localhost:8080/api/health`*
+   - **Linux / macOS**:
+     ```bash
+     ./run_server.sh
+     ```
 
-2. **Jalankan Frontend Web Modern (Port 5173)**:
+   *Health check: `http://localhost:8080/api/health`*
+
+   Alternatif dari folder `frontend/` (otomatis memilih jar / hasil kompilasi yang cocok
+   dengan Java terpasang, dan mengompilasi ulang bila perlu):
    ```bash
    cd frontend
+   npm run backend
+   ```
+
+2. **Jalankan Frontend Web Modern (Port 5173)**
+
+   - **Windows (Command Prompt / double click)**:
+     ```cmd
+     run_frontend.bat
+     ```
+   - **Windows (PowerShell)**:
+     ```powershell
+     .\run_frontend.ps1
+     ```
+   - **Linux / macOS**:
+     ```bash
+     ./run_frontend.sh
+     ```
+
+   Atau manual:
+   ```bash
+   cd frontend
+   npm install
    npm run dev
    ```
-   *Buka antarmuka pengguna pada peramban di: `http://localhost:5173`*
 
-3. **Uji Otomatis Seluruh Endpoint REST API**:
-   ```bash
-   ./test_api.sh
-   ```
+   *Buka antarmuka pengguna di peramban: `http://localhost:5173`*
+
+   > **Penting:** folder `frontend/node_modules` bersifat platform-specific. Jangan
+   > menyalin folder proyek beserta `node_modules` dari Linux/macOS ke Windows
+   > (atau sebaliknya). Skrip `run_frontend.bat` / `run_frontend.ps1` sudah mendeteksi
+   > hal ini dan memasang ulang dependensi secara otomatis. Jika menjalankan manual,
+   > hapus `node_modules` lalu `npm install` (atau `npm ci`).
+
+3. **Uji Otomatis Seluruh Endpoint REST API**
+
+   - **Linux / macOS** (butuh `bash` + `curl`):
+     ```bash
+     ./test_api.sh
+     ```
 
 ---
 
 ### Opsi 2: Desktop GUI Lama (Java Swing Monolit)
 
-- **Linux / macOS**:
-  ```bash
-  ./run.sh
-  ```
 - **Windows**:
   ```cmd
   run.bat
   ```
-```
-```
+- **Linux / macOS**:
+  ```bash
+  ./run.sh
+  ```
 
 Aplikasi harus dijalankan dari folder proyek karena folder `data/` dibaca relatif terhadap direktori kerja.
 
 ## Pengujian
 
-```
-java -cp out sipinjam.uji.UjiSkenario data-uji
-```
+Uji skenario unit test (TC-01 s.d. TC-18 + konsep OOP):
 
-Program tersebut menjalankan skenario TC-01 sampai TC-18 tanpa membuka antarmuka, lalu mencetak status LULUS atau GAGAL untuk setiap skenario. Kode keluar bernilai 1 bila ada skenario yang gagal.
+- **Windows**:
+  ```cmd
+  test.bat
+  ```
+  atau
+  ```powershell
+  .\test.ps1
+  ```
+- **Linux / macOS**:
+  ```bash
+  java -cp out sipinjam.uji.UjiSkenario data-uji
+  ```
+
+Program tersebut menjalankan skenario tanpa membuka antarmuka, lalu mencetak status LULUS atau GAGAL untuk setiap skenario. Kode keluar bernilai 1 bila ada skenario yang gagal.
+
+## Troubleshooting
+
+| Gejala | Penyebab | Solusi |
+| --- | --- | --- |
+| `UnsupportedClassVersionError: ... class file version 70.0` | Jar dibuat dengan JDK lebih baru daripada Java yang terpasang | Jalankan `build.bat` (Windows) atau `./build.sh` (Linux/macOS) untuk mengompilasi ulang, lalu jalankan lagi |
+| `'javac' tidak ditemukan` | Hanya JRE yang terpasang, bukan JDK | Pasang JDK 11+ dan pastikan `javac` ada di PATH |
+| `Port 8080 sudah dipakai proses lain` | Server lama masih berjalan | Hentikan prosesnya, atau jalankan `run_server.bat --port 8081` lalu set `VITE_API_BASE_URL=http://localhost:8081/api` |
+| Login gagal / "Tidak dapat terhubung ke Backend Server Java" | Backend belum aktif atau port berbeda | Pastikan jendela backend masih terbuka dan alamatnya sama dengan `VITE_API_BASE_URL` (default `http://localhost:8080/api`) |
+| `Cannot find module '@rolldown/binding-win32-x64-msvc'` | `node_modules` disalin dari Linux/macOS | Hapus `frontend/node_modules`, lalu `npm ci` |
+| `npm run backend` langsung berhenti | Java tidak ada di PATH, atau port bentrok | Periksa pesan error; coba `npm run backend -- --port 8081` |
 
 ## Struktur paket
 
 ```
 src/sipinjam/
-  AplikasiSipinjam.java    kelas utama
+  AplikasiSipinjam.java    kelas utama (GUI Swing)
+  AplikasiServer.java      kelas utama (REST API server)
   KonteksAplikasi.java     perakitan repositori, layanan, penyimpanan
   model/                   entitas dan enum
   aturan/                  antarmuka AturanPeminjaman dan sembilan implementasinya
   layanan/                 logika alur bisnis
   repositori/              koleksi objek
   penyimpanan/             baca-tulis berkas
+  api/                     HTTP server, router, handler REST, JSON
   exception/               kesalahan domain
   tampilan/                antarmuka Swing
   uji/                     pengujian skenario
@@ -102,6 +169,5 @@ src/sipinjam/
 
 ## Batasan
 
-- Aplikasi desktop lokal, tanpa jaringan dan tanpa basis data.
 - Booking ruangan memakai slot kelipatan satu jam dalam satu hari, 07.00-21.00, tanpa booking berulang dan tanpa integrasi jadwal kuliah.
 - Pembayaran denda hanya dicatat sebagai status lunas atau belum lunas.
