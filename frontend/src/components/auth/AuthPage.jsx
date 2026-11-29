@@ -2,10 +2,14 @@ import React, { useState } from 'react';
 import { Box, Eye, EyeOff, ArrowRight, Lock } from 'lucide-react';
 import { api } from '../../services/api';
 
-export default function AuthPage({ onLoginSuccess, showToast }) {
+export default function AuthPage({ onLoginSuccess, showToast, portalRole = 'MAHASISWA' }) {
+  const isPetugas = portalRole === 'PETUGAS';
+  const isPembina = portalRole === 'PEMBINA';
+  const isMahasiswa = !isPetugas && !isPembina;
+
   const [authMode, setAuthMode] = useState('login'); // 'login' | 'register'
-  const [loginUsername, setLoginUsername] = useState('mahasiswa');
-  const [loginPassword, setLoginPassword] = useState('mahasiswa123');
+  const [loginUsername, setLoginUsername] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -33,6 +37,13 @@ export default function AuthPage({ onLoginSuccess, showToast }) {
     try {
       const res = await api.login(loginUsername.trim(), loginPassword);
       if (res.sukses && res.data) {
+        if (res.data.peran !== portalRole) {
+          const labelPortal =
+            portalRole === 'PETUGAS' ? 'Petugas Sarpras' :
+            portalRole === 'PEMBINA' ? 'Dosen Pembina' : 'Mahasiswa';
+          showToast(`Halaman ini khusus untuk login ${labelPortal}.`, 'error');
+          return;
+        }
         showToast(`Selamat datang kembali, ${res.data.nama}!`);
         onLoginSuccess(res.data);
       } else {
@@ -40,26 +51,6 @@ export default function AuthPage({ onLoginSuccess, showToast }) {
       }
     } catch (err) {
       showToast(err.message || 'Gagal terhubung ke server', 'error');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // One-Click Demo Login
-  const executeDemoLogin = async (username, password) => {
-    setLoginUsername(username);
-    setLoginPassword(password);
-    setLoading(true);
-    try {
-      const res = await api.login(username, password);
-      if (res.sukses && res.data) {
-        showToast(`Masuk sebagai ${res.data.peran}: ${res.data.nama}`);
-        onLoginSuccess(res.data);
-      } else {
-        showToast(res.pesan || 'Gagal masuk dengan akun demo', 'error');
-      }
-    } catch (err) {
-      showToast(err.message || 'Koneksi ke backend gagal', 'error');
     } finally {
       setLoading(false);
     }
@@ -131,43 +122,59 @@ export default function AuthPage({ onLoginSuccess, showToast }) {
       <main className="flex-1 flex flex-col items-center justify-center px-4 py-6 sm:py-10 z-10">
         <div className="w-full max-w-[440px] bg-white rounded-3xl p-7 sm:p-9 shadow-xl shadow-slate-100 border border-slate-200/80 transition-all">
           {/* Center Cube Icon */}
-          <div className="w-14 h-14 bg-blue-50/80 rounded-2xl flex items-center justify-center mx-auto mb-3.5 border border-blue-100/60">
-            <Box size={28} className="text-blue-600" strokeWidth={2} />
+          <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3.5 border ${
+            isPetugas
+              ? 'bg-emerald-50/80 border-emerald-100/60'
+              : isPembina
+              ? 'bg-amber-50/80 border-amber-100/60'
+              : 'bg-blue-50/80 border-blue-100/60'
+          }`}>
+            <Box
+              size={28}
+              className={isPetugas ? 'text-emerald-600' : isPembina ? 'text-amber-600' : 'text-blue-600'}
+              strokeWidth={2}
+            />
           </div>
 
           {/* Title & Subtitle */}
           <h1 className="text-2xl font-black text-slate-900 text-center tracking-tight">
-            SIPINJAM
+            {isPetugas ? 'SIPINJAM • Petugas' : isPembina ? 'SIPINJAM • Pembina' : 'SIPINJAM'}
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 text-center mt-1 mb-6">
-            Sistem Peminjaman Inventaris & Ruangan Kampus
+            {isPetugas
+              ? 'Portal Masuk Khusus Petugas Sarpras'
+              : isPembina
+              ? 'Portal Masuk Khusus Dosen Pembina'
+              : 'Sistem Peminjaman Inventaris & Ruangan Kampus'}
           </p>
 
-          {/* Segmented Pill Tab Switcher */}
-          <div className="bg-slate-100 p-1.5 rounded-xl flex items-center mb-6">
-            <button
-              type="button"
-              onClick={() => setAuthMode('login')}
-              className={`w-1/2 py-2 text-center text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer ${
-                authMode === 'login'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-500 hover:text-slate-700'
-              }`}
-            >
-              Masuk
-            </button>
-            <button
-              type="button"
-              onClick={() => setAuthMode('register')}
-              className={`w-1/2 py-2 text-center text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer ${
-                authMode === 'register'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-500 hover:text-slate-700'
-              }`}
-            >
-              Daftar Mahasiswa
-            </button>
-          </div>
+          {/* Segmented Pill Tab Switcher (Khusus Mahasiswa) */}
+          {isMahasiswa && (
+            <div className="bg-slate-100 p-1.5 rounded-xl flex items-center mb-6">
+              <button
+                type="button"
+                onClick={() => setAuthMode('login')}
+                className={`w-1/2 py-2 text-center text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer ${
+                  authMode === 'login'
+                    ? 'bg-white text-slate-900 shadow-sm'
+                    : 'text-slate-500 hover:text-slate-700'
+                }`}
+              >
+                Masuk
+              </button>
+              <button
+                type="button"
+                onClick={() => setAuthMode('register')}
+                className={`w-1/2 py-2 text-center text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer ${
+                  authMode === 'register'
+                    ? 'bg-white text-slate-900 shadow-sm'
+                    : 'text-slate-500 hover:text-slate-700'
+                }`}
+              >
+                Daftar Mahasiswa
+              </button>
+            </div>
+          )}
 
           {/* Form Content */}
           {authMode === 'login' ? (
@@ -241,65 +248,17 @@ export default function AuthPage({ onLoginSuccess, showToast }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-semibold py-3 sm:py-3.5 rounded-xl text-sm transition-all shadow-md shadow-blue-700/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 mt-2"
+                className={`w-full text-white font-semibold py-3 sm:py-3.5 rounded-xl text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 mt-2 ${
+                  isPetugas
+                    ? 'bg-emerald-700 hover:bg-emerald-800 shadow-emerald-700/20'
+                    : isPembina
+                    ? 'bg-amber-700 hover:bg-amber-800 shadow-amber-700/20'
+                    : 'bg-[#1d4ed8] hover:bg-[#1e40af] shadow-blue-700/20'
+                }`}
               >
                 <span>{loading ? 'Memproses...' : 'Masuk'}</span>
                 <ArrowRight size={16} />
               </button>
-
-              {/* Pembatas AKUN DEMO */}
-              <div className="relative flex py-3 items-center">
-                <div className="flex-grow border-t border-slate-200"></div>
-                <span className="flex-shrink mx-3 text-[10px] tracking-widest font-bold text-slate-400 uppercase">
-                  AKUN DEMO
-                </span>
-                <div className="flex-grow border-t border-slate-200"></div>
-              </div>
-
-              {/* 3 Tombol Card Demo */}
-              <div className="grid grid-cols-3 gap-2.5">
-                <button
-                  type="button"
-                  disabled={loading}
-                  onClick={() => executeDemoLogin('mahasiswa', 'mahasiswa123')}
-                  className="bg-slate-50/80 hover:bg-blue-50/60 hover:border-blue-300 border border-slate-200/80 rounded-xl py-2.5 px-2 text-center transition cursor-pointer group disabled:opacity-50"
-                >
-                  <div className="text-xs font-bold text-slate-800 group-hover:text-blue-700 transition">
-                    Mahasiswa
-                  </div>
-                  <div className="text-[11px] text-slate-400 group-hover:text-blue-600 transition">
-                    Peminjam
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  disabled={loading}
-                  onClick={() => executeDemoLogin('petugas', 'petugas123')}
-                  className="bg-slate-50/80 hover:bg-emerald-50/60 hover:border-emerald-300 border border-slate-200/80 rounded-xl py-2.5 px-2 text-center transition cursor-pointer group disabled:opacity-50"
-                >
-                  <div className="text-xs font-bold text-slate-800 group-hover:text-emerald-700 transition">
-                    Petugas
-                  </div>
-                  <div className="text-[11px] text-slate-400 group-hover:text-emerald-600 transition">
-                    Sarpras
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  disabled={loading}
-                  onClick={() => executeDemoLogin('pembina', 'pembina123')}
-                  className="bg-slate-50/80 hover:bg-amber-50/60 hover:border-amber-300 border border-slate-200/80 rounded-xl py-2.5 px-2 text-center transition cursor-pointer group disabled:opacity-50"
-                >
-                  <div className="text-xs font-bold text-slate-800 group-hover:text-amber-700 transition">
-                    Pembina
-                  </div>
-                  <div className="text-[11px] text-slate-400 group-hover:text-amber-600 transition">
-                    Dosen
-                  </div>
-                </button>
-              </div>
             </form>
           ) : (
             /* Mode Form Registrasi Mahasiswa */

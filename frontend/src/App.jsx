@@ -300,6 +300,21 @@ export default function App() {
   // ==========================================
   // RENDER: LOGIN & REGISTRATION
   // ==========================================
+  // Deteksi portal login berdasarkan URL path (/login-petugas, /login-pembina, default mahasiswa)
+  const getPortalRoleFromPath = () => {
+    const path = window.location.pathname.toLowerCase();
+    if (path.startsWith('/login-petugas')) return 'PETUGAS';
+    if (path.startsWith('/login-pembina')) return 'PEMBINA';
+    return 'MAHASISWA';
+  };
+  const [portalRole, setPortalRole] = useState(getPortalRoleFromPath);
+
+  useEffect(() => {
+    const onPop = () => setPortalRole(getPortalRoleFromPath());
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
   if (!user) {
     return (
       <>
@@ -313,7 +328,11 @@ export default function App() {
             {toast.message}
           </div>
         )}
-        <AuthPage onLoginSuccess={(userData) => setUser(userData)} showToast={showToast} />
+        <AuthPage
+          portalRole={portalRole}
+          onLoginSuccess={(userData) => setUser(userData)}
+          showToast={showToast}
+        />
       </>
     );
   }
