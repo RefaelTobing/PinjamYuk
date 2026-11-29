@@ -388,7 +388,7 @@ export default function BookingRuangan({
                                 e.stopPropagation();
                                 openDetailBooking(r);
                               }}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-700 hover:text-white hover:border-blue-700 transition cursor-pointer"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-bold bg-amber-300 text-amber-950 border border-amber-400/70 hover:bg-amber-400 transition cursor-pointer shadow-2xs"
                             >
                               <span>Detail Booking</span>
                               <ChevronRight size={13} />
@@ -653,7 +653,7 @@ export default function BookingRuangan({
               <span className="text-slate-600">Tersedia</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded-md bg-blue-600 border border-blue-700"></span>
+              <span className="w-3 h-3 rounded-md bg-amber-400 border border-amber-500"></span>
               <span className="text-slate-600">Dipilih</span>
             </div>
             <div className="flex items-center gap-1.5">
@@ -688,14 +688,14 @@ export default function BookingRuangan({
                     isTerisi
                       ? 'bg-slate-100/90 border-slate-200/90 text-slate-400 cursor-not-allowed opacity-70 shadow-none'
                       : isSelected
-                      ? 'bg-blue-600 border-blue-700 text-white shadow-md shadow-blue-600/20 ring-2 ring-blue-500/30'
+                      ? 'bg-amber-300 border-amber-500 text-amber-950 shadow-md shadow-amber-400/25 ring-2 ring-amber-400/40'
                       : 'bg-white border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 text-slate-800 shadow-2xs'
                   }`}
                 >
-                  <span className={`text-[11px] font-bold tracking-tight ${isSelected ? 'text-blue-100' : 'text-slate-400'}`}>
+                  <span className={`text-[11px] font-bold tracking-tight ${isSelected ? 'text-amber-900' : 'text-slate-400'}`}>
                     Slot {idx + 1}
                   </span>
-                  <span className={`text-xs font-black tracking-tight ${isSelected ? 'text-white' : 'text-slate-800'}`}>
+                  <span className={`text-xs font-black tracking-tight ${isSelected ? 'text-amber-950' : 'text-slate-800'}`}>
                     {s.jamMulai} - {s.jamSelesai}
                   </span>
                   <span
@@ -703,7 +703,7 @@ export default function BookingRuangan({
                       isTerisi
                         ? 'bg-slate-200 text-slate-600'
                         : isSelected
-                        ? 'bg-blue-700 text-white'
+                        ? 'bg-amber-500 text-white'
                         : 'bg-emerald-50 text-emerald-700 border border-emerald-200/60'
                     }`}
                   >

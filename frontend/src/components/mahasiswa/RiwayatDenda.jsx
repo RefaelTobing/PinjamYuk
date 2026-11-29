@@ -284,7 +284,7 @@ export default function RiwayatDenda({
               {stats.firstActiveBookingLabel}
             </p>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
             <Building2 size={22} />
           </div>
         </div>
@@ -351,7 +351,7 @@ export default function RiwayatDenda({
                 onClick={() => setFilterTab(tab.id)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                   active
-                    ? 'bg-slate-900 text-white shadow-xs'
+                    ? 'bg-amber-300 text-amber-950 border border-amber-400/70 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                 }`}
               >

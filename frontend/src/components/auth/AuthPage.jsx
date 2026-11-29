@@ -96,7 +96,7 @@ export default function AuthPage({ onLoginSuccess, showToast, portalRole = 'MAHA
           <span className="text-lg font-black tracking-tight text-slate-900">
             PinjamYuk
           </span>
-          <span className="px-2.5 py-0.5 text-[11px] font-bold text-blue-600 bg-blue-50/90 rounded-full border border-blue-100">
+          <span className="px-2.5 py-0.5 text-[11px] font-bold text-amber-950 bg-amber-300/90 rounded-full border border-amber-400/70">
             V2.4
           </span>
         </div>
@@ -120,7 +120,9 @@ export default function AuthPage({ onLoginSuccess, showToast, portalRole = 'MAHA
       {/* 2. FLOATING CENTER LOGIN CARD                            */}
       {/* ======================================================== */}
       <main className="flex-1 flex flex-col items-center justify-center px-4 py-6 sm:py-10 z-10">
-        <div className="w-full max-w-[440px] bg-white rounded-3xl p-7 sm:p-9 shadow-xl shadow-slate-100 border border-slate-200/80 transition-all">
+        <div className={`w-full max-w-[440px] bg-white rounded-3xl p-7 sm:p-9 shadow-xl shadow-slate-100 border border-slate-200/80 transition-all ${
+          isMahasiswa ? 'border-t-4 border-t-amber-400' : ''
+        }`}>
           {/* Center Cube Icon */}
           <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3.5 border ${
             isPetugas

@@ -519,7 +519,7 @@ export default function KatalogInventaris({
                       e.stopPropagation();
                       openDetailBarang(b);
                     }}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-700 hover:text-white hover:border-blue-700 transition cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-bold bg-amber-300 text-amber-950 border border-amber-400/70 hover:bg-amber-400 transition cursor-pointer shadow-2xs"
                   >
                     <span>Detail &amp; Pinjam</span>
                     <ChevronRight size={13} />

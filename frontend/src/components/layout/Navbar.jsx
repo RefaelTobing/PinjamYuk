@@ -18,8 +18,8 @@ export default function Navbar({
   const roleConfig = {
     MAHASISWA: {
       badgeText: 'Kampus',
-      badgeClass: 'bg-blue-50 text-blue-700 border-blue-100',
-      activeTabClass: 'bg-blue-50 text-blue-700 font-semibold',
+      badgeClass: 'bg-amber-300/90 text-amber-950 border-amber-400/70',
+      activeTabClass: 'bg-blue-700 text-white font-semibold border-b-2 border-amber-400',
       tabs: [
         { id: 'katalog', label: 'Katalog Barang' },
         { id: 'booking', label: 'Booking Ruangan' },
@@ -108,7 +108,7 @@ export default function Navbar({
               onClick={() => setProfileOpen(!profileOpen)}
               className="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full border border-slate-200 bg-white hover:bg-slate-50 transition-colors cursor-pointer"
             >
-              <div className="w-7 h-7 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center text-xs">
+              <div className="w-7 h-7 rounded-full bg-amber-300 text-amber-950 font-bold flex items-center justify-center text-xs border border-amber-400/60">
                 {inisial}
               </div>
               <span className="text-xs font-medium text-slate-700">
