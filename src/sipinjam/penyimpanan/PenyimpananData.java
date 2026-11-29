@@ -443,19 +443,19 @@ public class PenyimpananData {
         repoBarang.tambah(new BarangFurnitur("TI-04", "Kabel HDMI", ti, 10, 120000, false));
         repoBarang.tambah(new BarangElektronik("TI-05", "Projector TI", ti, 5, 6500000, true));
 
-        repoBarang.tambah(new Ruangan("PSDKU-LA.L-104", "Laboratorium Pemrograman", ruang, 40,
+        repoBarang.tambah(new Ruangan("PSDKU-LA.L-104", "Laboratorium Pemrograman", ruang, 30,
                 "Lantai 1, PC Praktikum, Proyektor, AC, Whiteboard"));
-        repoBarang.tambah(new Ruangan("PSDKU-LA.L-105", "Laboratorium Multimedia", ruang, 35,
+        repoBarang.tambah(new Ruangan("PSDKU-LA.L-105", "Laboratorium Multimedia", ruang, 30,
                 "Lantai 1, Workstation Desain, Proyektor, AC"));
-        repoBarang.tambah(new Ruangan("PSDKU-LA.L-205", "Laboratorium Jaringan", ruang, 35,
+        repoBarang.tambah(new Ruangan("PSDKU-LA.L-205", "Laboratorium Jaringan", ruang, 30,
                 "Lantai 2, Perangkat Jaringan, PC Praktikum, Proyektor, AC"));
-        repoBarang.tambah(new Ruangan("PSDKU-LA.S-204", "Studio Multimedia", ruang, 20,
+        repoBarang.tambah(new Ruangan("PSDKU-LA.S-204", "Studio Multimedia", ruang, 30,
                 "Lantai 2, Kamera, Lighting, Audio Mixer, AC"));
-        repoBarang.tambah(new Ruangan("PSDKU-LA.K-201", "Ruang Kelas K-201", ruang, 40,
+        repoBarang.tambah(new Ruangan("PSDKU-LA.K-201", "Ruang Kelas K-201", ruang, 30,
                 "Lantai 2, Proyektor, AC, Whiteboard"));
-        repoBarang.tambah(new Ruangan("PSDKU-LA.K-202", "Ruang Kelas K-202", ruang, 40,
+        repoBarang.tambah(new Ruangan("PSDKU-LA.K-202", "Ruang Kelas K-202", ruang, 30,
                 "Lantai 2, Proyektor, AC, Whiteboard"));
-        repoBarang.tambah(new Ruangan("PSDKU-LA.K-203", "Ruang Kelas K-203", ruang, 40,
+        repoBarang.tambah(new Ruangan("PSDKU-LA.K-203", "Ruang Kelas K-203", ruang, 30,
                 "Lantai 2, Proyektor, AC, Whiteboard"));
     }
 

@@ -338,8 +338,6 @@ export default function App() {
         user={user}
         activeTab={activeTab}
         setActiveTab={setActiveTab}
-        cartCount={cart.reduce((sum, i) => sum + i.jumlah, 0)}
-        onCartClick={() => setIsCartOpen(true)}
         onLogout={() => setUser(null)}
       />
 
@@ -350,6 +348,7 @@ export default function App() {
         {/* ========================================================= */}
         {activeTab === 'katalog' && (
           <KatalogInventaris
+            user={user}
             barangList={barangList}
             tglMulai={tglMulai}
             tglSelesai={tglSelesai}
@@ -357,9 +356,23 @@ export default function App() {
               setTglMulai(mulai);
               setTglSelesai(selesai);
             }}
-            cart={cart}
-            onAddToCart={addToCart}
-            onUpdateCartQuantity={updateCartQuantity}
+            onSubmitPeminjaman={async ({ kodeBarang, jumlah, keperluan, tanggalMulai, tanggalSelesai }) => {
+              const payload = {
+                nim: user.nim,
+                tanggalMulai,
+                tanggalSelesai,
+                keperluan,
+                items: [{ kodeBarang, jumlah }]
+              };
+              await api.ajukanPeminjaman(payload);
+              showToast('Pengajuan peminjaman barang berhasil dikirim!');
+              loadBarang();
+              loadRiwayatDanLaporan();
+              setActiveTab('riwayat');
+            }}
+            showToast={showToast}
+            activeLoanCount={activeLoanCount}
+            totalUnpaidFines={totalUnpaidFines}
           />
         )}
 
@@ -506,28 +519,6 @@ export default function App() {
           />
         )}
       </main>
-
-      {/* ========================================================= */}
-      {/* SLIDE-OVER CART DRAWER (MAHASISWA - MOCKUP COMPLIANT)     */}
-      {/* ========================================================= */}
-      <CartDrawer
-        isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
-        cart={cart}
-        tglMulai={tglMulai}
-        tglSelesai={tglSelesai}
-        onUpdateQuantity={updateCartQuantity}
-        onRemoveItem={(kode) => {
-          setCart((prev) => prev.filter((item) => item.barang.kode !== kode));
-          showToast('Item dihapus dari keranjang');
-        }}
-        keperluan={keperluanPeminjaman}
-        setKeperluan={setKeperluanPeminjaman}
-        onSubmit={submitPeminjaman}
-        user={user}
-        activeLoanCount={activeLoanCount}
-        totalUnpaidFines={totalUnpaidFines}
-      />
 
       {/* ========================================================= */}
       {/* REVIEW & APPROVAL MODAL (PETUGAS / PEMBINA) */}

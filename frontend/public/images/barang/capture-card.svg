@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <rect width="600" height="400" fill="#F8FAFC"/>
+  <circle cx="300" cy="200" r="145" fill="#EEF2FF"/>
+  <!-- Capture Card Body -->
+  <rect x="165" y="135" width="270" height="130" rx="18" fill="#1E293B" stroke="#475569" stroke-width="4"/>
+  <rect x="188" y="155" width="224" height="90" rx="10" fill="#0F172A"/>
+  <!-- HDMI IN / OUT Labels & Ports -->
+  <rect x="208" y="182" width="58" height="22" rx="4" fill="#334155" stroke="#38BDF8" stroke-width="2"/>
+  <rect x="334" y="182" width="58" height="22" rx="4" fill="#334155" stroke="#22C55E" stroke-width="2"/>
+  <circle cx="300" cy="193" r="14" fill="#2563EB"/>
+  <polygon points="296,187 308,193 296,199" fill="#FFFFFF"/>
+  <!-- USB-C Cable -->
+  <path d="M300 265 V315 C300 330, 315 335, 340 335 H400" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+  <rect x="395" y="323" width="38" height="24" rx="5" fill="#64748B"/>
+</svg>

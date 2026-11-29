@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <rect width="600" height="400" fill="#F8FAFC"/>
+  <circle cx="300" cy="200" r="145" fill="#F1F5F9"/>
+  <!-- Coiled HDMI Cable -->
+  <circle cx="300" cy="190" r="85" stroke="#0F172A" stroke-width="14"/>
+  <circle cx="300" cy="190" r="68" stroke="#334155" stroke-width="10"/>
+  <!-- Ends -->
+  <path d="M225 235 L165 295" stroke="#0F172A" stroke-width="12" stroke-linecap="round"/>
+  <path d="M375 235 L435 295" stroke="#0F172A" stroke-width="12" stroke-linecap="round"/>
+  <!-- Gold HDMI Plugs -->
+  <rect x="130" y="285" width="42" height="26" rx="4" transform="rotate(-45 130 285)" fill="#F59E0B" stroke="#B45309" stroke-width="3"/>
+  <rect x="435" y="265" width="42" height="26" rx="4" transform="rotate(45 435 265)" fill="#F59E0B" stroke="#B45309" stroke-width="3"/>
+</svg>

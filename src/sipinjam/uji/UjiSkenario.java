@@ -135,7 +135,7 @@ public class UjiSkenario {
     // ------------------------------------------------------------------ TC-04
     private static void tc04(KonteksAplikasi k, LocalDate h) throws Exception {
         Mahasiswa m = mahasiswa(k, "uji_d");
-        Ruangan r = k.getRepoBarang().cariRuangan("PSDKU-LA.L-104");
+        Ruangan r = k.getRepoBarang().cariRuangan("PSDKU-LA.K-203");
         String pesan = "";
         try {
             k.getLayanan().ajukanBooking(m, r, h.plusDays(6), new SlotWaktu(9, 10), 10,
@@ -253,7 +253,7 @@ public class UjiSkenario {
     private static void tc10_tc11(KonteksAplikasi k, LocalDate h) throws Exception {
         Mahasiswa a = mahasiswa(k, "uji_i");
         Mahasiswa b = mahasiswa(k, "uji_j");
-        Ruangan r = k.getRepoBarang().cariRuangan("PSDKU-LA.L-104");
+        Ruangan r = k.getRepoBarang().cariRuangan("PSDKU-LA.K-203");
         try {
             BookingRuangan b1 = k.getLayanan().ajukanBooking(a, r, h.plusDays(8),
                     new SlotWaktu(9, 11), 10, "Kegiatan pagi", h);
@@ -324,7 +324,7 @@ public class UjiSkenario {
         } catch (AturanDilanggarException e) {
             pesan = e.getMessage();
         }
-        cek("TC-13", "booking 45 peserta pada ruangan berkapasitas 40 ditolak",
+        cek("TC-13", "booking 45 peserta pada ruangan berkapasitas 30 ditolak",
                 pesan.toLowerCase().contains("kapasitas"), pesan);
     }
 
@@ -351,7 +351,7 @@ public class UjiSkenario {
     private static void tc15(KonteksAplikasi k, LocalDate h) throws Exception {
         Mahasiswa a = mahasiswa(k, "uji_n");
         Mahasiswa b = mahasiswa(k, "uji_o");
-        Ruangan r = k.getRepoBarang().cariRuangan("PSDKU-LA.L-104");
+        Ruangan r = k.getRepoBarang().cariRuangan("PSDKU-LA.K-203");
         try {
             BookingRuangan b1 = k.getLayanan().ajukanBooking(a, r, h.plusDays(12),
                     new SlotWaktu(14, 16), 10, "Ditolak petugas", h);

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <rect width="600" height="400" fill="#F8FAFC"/>
+  <circle cx="300" cy="200" r="145" fill="#EFF6FF"/>
+  <!-- Coiled Cable -->
+  <circle cx="300" cy="190" r="85" stroke="#2563EB" stroke-width="14"/>
+  <circle cx="300" cy="190" r="68" stroke="#3B82F6" stroke-width="10"/>
+  <!-- Cable Ends -->
+  <path d="M225 235 L165 295" stroke="#2563EB" stroke-width="12" stroke-linecap="round"/>
+  <path d="M375 235 L435 295" stroke="#2563EB" stroke-width="12" stroke-linecap="round"/>
+  <!-- RJ45 Plugs -->
+  <rect x="135" y="285" width="38" height="28" rx="4" transform="rotate(-45 135 285)" fill="#E2E8F0" stroke="#64748B" stroke-width="3"/>
+  <rect x="430" y="265" width="38" height="28" rx="4" transform="rotate(45 430 265)" fill="#E2E8F0" stroke="#64748B" stroke-width="3"/>
+</svg>

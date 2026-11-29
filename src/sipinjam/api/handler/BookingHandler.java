@@ -89,13 +89,21 @@ public class BookingHandler implements HttpHandler {
             String keperluan = null;
             String statusBooking = null;
 
-            for (BookingRuangan b : aktif) {
-                if (b.getSlot().bertumpangTindih(slotJam)) {
-                    terisi = true;
-                    bookingId = b.getId();
-                    keperluan = b.getKeperluan();
-                    statusBooking = b.getStatus().name();
-                    break;
+            JadwalKuliahTetap kuliah = JadwalKuliahTetap.cariBentrok(ruangan.getKode(), tanggal, slotJam);
+            if (kuliah != null) {
+                terisi = true;
+                bookingId = "KULIAH";
+                keperluan = "Kuliah Tetap: " + kuliah.getMataKuliah() + " (" + kuliah.getSlot() + ")";
+                statusBooking = "JADWAL_KULIAH";
+            } else {
+                for (BookingRuangan b : aktif) {
+                    if (b.getSlot().bertumpangTindih(slotJam)) {
+                        terisi = true;
+                        bookingId = b.getId();
+                        keperluan = b.getKeperluan();
+                        statusBooking = b.getStatus().name();
+                        break;
+                    }
                 }
             }
 

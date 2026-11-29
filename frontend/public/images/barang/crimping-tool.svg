@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <rect width="600" height="400" fill="#F8FAFC"/>
+  <circle cx="300" cy="200" r="145" fill="#FEF2F2"/>
+  <!-- Crimping Head -->
+  <rect x="255" y="95" width="90" height="95" rx="14" fill="#334155" stroke="#0F172A" stroke-width="4"/>
+  <rect x="275" y="115" width="50" height="32" rx="4" fill="#0F172A"/>
+  <rect x="285" y="155" width="30" height="14" rx="2" fill="#94A3B8"/>
+  <!-- Pivot -->
+  <circle cx="300" cy="185" r="12" fill="#CBD5E1" stroke="#475569" stroke-width="3"/>
+  <!-- Handles -->
+  <path d="M275 190 C255 245, 220 295, 210 330" stroke="#DC2626" stroke-width="26" stroke-linecap="round"/>
+  <path d="M325 190 C345 245, 380 295, 390 330" stroke="#DC2626" stroke-width="26" stroke-linecap="round"/>
+  <path d="M275 190 C255 245, 220 295, 210 330" stroke="#1E293B" stroke-width="8" stroke-linecap="round"/>
+  <path d="M325 190 C345 245, 380 295, 390 330" stroke="#1E293B" stroke-width="8" stroke-linecap="round"/>
+</svg>
