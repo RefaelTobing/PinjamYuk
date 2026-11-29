@@ -1,4 +1,4 @@
-# SIPINJAM
+# PinjamYuk
 
 Sistem Informasi Peminjaman Inventaris, Sarana Prasarana, dan Ruangan Kampus oleh Mahasiswa.
 Final Project Praktikum Pemrograman Berorientasi Objek, D3 Teknik Informatika PSDKU Lamongan.

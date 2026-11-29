@@ -1,5 +1,5 @@
 # DOKUMEN ARSITEKTUR, DESKRIPSI SISTEM & DESIGN SYSTEM
-## SIPINJAM (PinjamYuk) — Sistem Peminjaman Inventaris, Sarana Prasarana, dan Ruangan Kampus
+## PinjamYuk — Sistem Peminjaman Inventaris, Sarana Prasarana, dan Ruangan Kampus
 
 ---
 
@@ -12,8 +12,8 @@ Pengelolaan sarana dan prasarana di lingkungan kampus sering menghadapi kendala 
 3. **Pengembalian Tidak Terkontrol & Denda Liar**: Tidak adanya perhitungan denda otomatis untuk keterlambatan dan kerusakan fisik menyebabkan kampus menanggung kerugian aset.
 4. **Persetujuan Berlapis yang Lambat**: Barang bernilai tinggi (alat laboratorium dan perangkat elektronik khusus) memerlukan tanda tangan dosen pembina yang sulit ditemui secara fisik.
 
-### 1.2 Solusi: Sistem SIPINJAM
-**SIPINJAM (PinjamYuk)** adalah sistem informasi berbasis arsitektur *Client-Server (Decoupled)*:
+### 1.2 Solusi: Sistem PinjamYuk
+**PinjamYuk** adalah sistem informasi berbasis arsitektur *Client-Server (Decoupled)*:
 - **Backend (BE)**: Dibangun murni menggunakan **Java** dengan penerapan prinsip **Pemrograman Berorientasi Objek (PBO)** yang ketat, mengelola aturan bisnis (*Rule Engine*), kalkulasi denda polimorfik, serta persistensi data file handling.
 - **Frontend (FE)**: Antarmuka berbasis web modern (**FE Bebas** — React/Vite/Tailwind CSS) yang reaktif, menyajikan visualisasi slot ruangan interaktif dan katalog inventaris dengan pengecekan stok dinamis.
 
@@ -88,7 +88,7 @@ flowchart LR
 
 ## 3. Struktur Direktori Proyek (Project Tree Structure)
 
-Berikut adalah struktur pohon direktori (*directory tree*) lengkap dari proyek **SIPINJAM (PinjamYuk)** setelah dipisahkan menjadi arsitektur Client-Server (**Backend Java** + **Frontend Web Bebas**):
+Berikut adalah struktur pohon direktori (*directory tree*) lengkap dari proyek **PinjamYuk** setelah dipisahkan menjadi arsitektur Client-Server (**Backend Java** + **Frontend Web Bebas**):
 
 ```
 PinjamYuk/
@@ -128,8 +128,8 @@ PinjamYuk/
 │   │   ├── TASK-FE-09_PETUGAS_MONITORING_DAN_LAPORAN.md
 │   │   └── TASK-FE-10_INTEGRASI_E2E_DAN_DEMO_READINESS.md
 │   ├── DESKRIPSI_DAN_DESAIN_SISTEM.md  # Dokumen komprehensif arsitektur & desain
-│   ├── DesignSistem_SIPINJAM.jpeg      # Poster visual Design System SIPINJAM
-│   ├── DesignSistem_SIPINJAM.png       # Poster visual Design System SIPINJAM (PNG)
+│   ├── DesignSistem_SIPINJAM.jpeg      # Poster visual Design System PinjamYuk
+│   ├── DesignSistem_SIPINJAM.png       # Poster visual Design System PinjamYuk (PNG)
 │   └── DesignSistem_SIPINJAM.html      # Template HTML perender Design System
 │
 ├── frontend/                           # [BARU] Proyek Frontend Bebas (React + Vite + Tailwind)

@@ -598,7 +598,7 @@ export default function MonitoringLaporan({
               Pengingat Otomatis Aktif
             </h3>
             <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-              Sistem SIPINJAM otomatis mengirim notifikasi WhatsApp &amp; Email H-2 jam sebelum tenggat batas pengembalian barang untuk menekan angka keterlambatan mahasiswa.
+              Sistem PinjamYuk otomatis mengirim notifikasi WhatsApp &amp; Email H-2 jam sebelum tenggat batas pengembalian barang untuk menekan angka keterlambatan mahasiswa.
             </p>
           </div>
         </div>

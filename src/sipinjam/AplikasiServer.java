@@ -3,7 +3,7 @@ package sipinjam;
 import sipinjam.api.HttpServerManager;
 
 /**
- * Entry point utama Backend REST API Server untuk SIPINJAM (PinjamYuk).
+ * Entry point utama Backend REST API Server untuk PinjamYuk.
  * Menyediakan endpoint JSON untuk dikonsumsi oleh Frontend Bebas (React/Web/Mobile).
  */
 public class AplikasiServer {
@@ -38,7 +38,7 @@ public class AplikasiServer {
         } catch (java.net.BindException e) {
             System.err.println("====================================================");
             System.err.println("[ERROR] Port " + port + " SUDAH DIGUNAKAN!");
-            System.err.println("Kemungkinan server SIPINJAM sudah berjalan di background,");
+            System.err.println("Kemungkinan server PinjamYuk sudah berjalan di background,");
             System.err.println("atau port 8080 dipakai aplikasi lain (Oracle/Tomcat/XAMPP).");
             System.err.println();
             System.err.println("Solusi:");

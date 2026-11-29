@@ -42,7 +42,7 @@ public class HttpRouter implements HttpHandler {
         // alamat dasar yang memang ditampilkan server saat start.
         if ("/".equals(path) || "/api".equals(path) || "/api/".equals(path)) {
             HttpHelper.kirimSukses(exchange, 200,
-                    "Server backend SIPINJAM aktif. Ini halaman indeks API, bukan endpoint data.",
+                    "Server backend PinjamYuk aktif. Ini halaman indeks API, bukan endpoint data.",
                     indeksApi());
             return;
         }
@@ -50,7 +50,7 @@ public class HttpRouter implements HttpHandler {
         if ("/api/health".equals(path)) {
             Map<String, Object> data = new LinkedHashMap<String, Object>();
             data.put("status", "UP");
-            data.put("aplikasi", "SIPINJAM (PinjamYuk) Backend Server");
+            data.put("aplikasi", "PinjamYuk Backend Server");
             data.put("waktu", java.time.LocalDateTime.now().toString());
             HttpHelper.kirimSukses(exchange, 200, "Server backend Java berjalan normal", data);
             return;
@@ -106,7 +106,7 @@ public class HttpRouter implements HttpHandler {
         endpoint.add("GET    /api/laporan/jatuh-tempo");
 
         Map<String, Object> data = new LinkedHashMap<String, Object>();
-        data.put("aplikasi", "SIPINJAM (PinjamYuk) Backend Server");
+        data.put("aplikasi", "PinjamYuk Backend Server");
         data.put("status", "UP");
         data.put("healthCheck", "/api/health");
         data.put("jumlahEndpoint", endpoint.size());

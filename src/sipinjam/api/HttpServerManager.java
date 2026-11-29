@@ -32,7 +32,7 @@ public class HttpServerManager {
         server.start();
 
         System.out.println("====================================================");
-        System.out.println("  SIPINJAM (PinjamYuk) REST API Server AKTIF");
+        System.out.println("  PinjamYuk REST API Server AKTIF");
         System.out.println("  Port        : " + port);
         System.out.println("  Base URL    : http://localhost:" + port + "/api");
         System.out.println("  Health Check: http://localhost:" + port + "/api/health");
@@ -42,7 +42,7 @@ public class HttpServerManager {
     public void stop() {
         if (server != null) {
             server.stop(0);
-            System.out.println("Server backend SIPINJAM dihentikan.");
+            System.out.println("Server backend PinjamYuk dihentikan.");
         }
     }
 }

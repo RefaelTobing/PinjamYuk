@@ -59,14 +59,14 @@ export default function Navbar({
     <header className="bg-white border-b border-slate-200/80 sticky top-0 z-30 shadow-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* ========================================================= */}
-        {/* KIRI: Logo 3D Box + SIPINJAM + Role Badge                 */}
+        {/* KIRI: Logo 3D Box + PinjamYuk + Role Badge                 */}
         {/* ========================================================= */}
         <div className="flex items-center gap-2.5">
           <div className={`w-8 h-8 rounded-xl flex items-center justify-center text-white shadow-xs ${currentTheme.logoBgClass || 'bg-blue-600 shadow-blue-500/20'}`}>
             <Box size={19} strokeWidth={2.2} />
           </div>
           <span className="text-lg font-black tracking-tight text-slate-900">
-            SIPINJAM
+            PinjamYuk
           </span>
           <span className={`px-2.5 py-0.5 text-xs font-semibold rounded-full border ${currentTheme.badgeClass}`}>
             {currentTheme.badgeText}

@@ -1,4 +1,4 @@
-# Panduan Menjalankan Proyek SIPINJAM (PinjamYuk) di Windows
+# Panduan Menjalankan Proyek PinjamYuk di Windows
 
 Dokumen ini berisi panduan lengkap untuk menjalankan **Backend (Java REST API)** dan **Frontend (React + Vite)** pada sistem operasi Windows.
 

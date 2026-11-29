@@ -94,7 +94,7 @@ export default function AuthPage({ onLoginSuccess, showToast, portalRole = 'MAHA
             <Box size={20} strokeWidth={2.2} />
           </div>
           <span className="text-lg font-black tracking-tight text-slate-900">
-            SIPINJAM
+            PinjamYuk
           </span>
           <span className="px-2.5 py-0.5 text-[11px] font-bold text-blue-600 bg-blue-50/90 rounded-full border border-blue-100">
             V2.4
@@ -138,7 +138,7 @@ export default function AuthPage({ onLoginSuccess, showToast, portalRole = 'MAHA
 
           {/* Title & Subtitle */}
           <h1 className="text-2xl font-black text-slate-900 text-center tracking-tight">
-            {isPetugas ? 'SIPINJAM • Petugas' : isPembina ? 'SIPINJAM • Pembina' : 'SIPINJAM'}
+            {isPetugas ? 'PinjamYuk • Petugas' : isPembina ? 'PinjamYuk • Pembina' : 'PinjamYuk'}
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 text-center mt-1 mb-6">
             {isPetugas
@@ -389,7 +389,7 @@ export default function AuthPage({ onLoginSuccess, showToast, portalRole = 'MAHA
       {/* 3. PAGE FOOTER                                          */}
       {/* ======================================================== */}
       <footer className="w-full py-5 text-center text-xs text-slate-400 z-10 flex items-center justify-center gap-3">
-        <span>© 2025 SIPINJAM Kampus Merdeka</span>
+        <span>© 2025 PinjamYuk Kampus Merdeka</span>
         <span>•</span>
         <button
           type="button"

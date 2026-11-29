@@ -1,4 +1,4 @@
-# DESKRIPSI PROYEK — SIPINJAM
+# DESKRIPSI PROYEK — PinjamYuk
 
 ## Sistem Informasi Peminjaman Inventaris, Sarana Prasarana, dan Ruangan Kampus oleh Mahasiswa Berbasis Java
 
@@ -17,7 +17,7 @@
 
 ## 1. Ringkasan Proyek
 
-SIPINJAM adalah aplikasi desktop berbasis Java yang memusatkan seluruh proses peminjaman sarana dan prasarana kampus oleh mahasiswa dalam satu sistem. Aplikasi ini menangani dua jenis sumber daya yang selama ini dicatat secara manual, yaitu **barang inventaris** (proyektor, pengeras suara, kursi lipat, meja, jas laboratorium, alat praktikum) dan **ruangan** (ruang kelas, ruang rapat, aula, laboratorium).
+PinjamYuk adalah aplikasi desktop berbasis Java yang memusatkan seluruh proses peminjaman sarana dan prasarana kampus oleh mahasiswa dalam satu sistem. Aplikasi ini menangani dua jenis sumber daya yang selama ini dicatat secara manual, yaitu **barang inventaris** (proyektor, pengeras suara, kursi lipat, meja, jas laboratorium, alat praktikum) dan **ruangan** (ruang kelas, ruang rapat, aula, laboratorium).
 
 Masalah pokok yang diselesaikan bukan sekadar pendataan, melainkan **penentuan ketersediaan secara otomatis**. Untuk barang, sistem menghitung sisa stok pada rentang tanggal yang diminta. Untuk ruangan, sistem memeriksa tumpang tindih slot jam pada tanggal tertentu. Kedua pemeriksaan itu memakai kelas abstrak dan antarmuka yang sama, sehingga penambahan jenis sumber daya baru tidak mengubah alur pengajuan.
 
@@ -325,13 +325,13 @@ Dari 35 kelas inti pada rancangan, saat implementasi ditambahkan 28 berkas pendu
 ### 9.2 Pohon direktori
 
 ```
-SIPINJAM/
+PinjamYuk/
 |-- docs/
 |   |-- ARSIP_TEMU_tidak_dipakai.md
 |   |-- DESKRIPSI_PROYEK_SIPINJAM.docx
 |   |-- DESKRIPSI_PROYEK_SIPINJAM.md
 |   |-- INSTRUKSI FINAL PROJECT PBO_1794199365272.docx
-|   |-- LAPORAN_SIPINJAM_BAB1_BAB2.docx
+|   |-- LAPORAN_PinjamYuk_BAB1_BAB2.docx
 |   |-- build_deskripsi.py
 |   |-- build_diagrams.py
 |   `-- build_laporan.py
@@ -462,7 +462,7 @@ Anggota 2 terlihat memegang berkas terbanyak, tetapi delapan di antaranya kelas 
 | `tampilan` | `layanan`, `model`, `exception`, `javax.swing`, `java.awt` | `penyimpanan`, `repositori` |
 | `uji` | `layanan`, `model`, `exception`, `penyimpanan` | `tampilan` |
 
-Pemeriksaan cepat bahwa aturan ini tidak dilanggar, dijalankan dari folder `SIPINJAM/`:
+Pemeriksaan cepat bahwa aturan ini tidak dilanggar, dijalankan dari folder `PinjamYuk/`:
 
 ```
 grep -rn "import sipinjam" src/sipinjam/model/ | grep -v "import sipinjam.model"

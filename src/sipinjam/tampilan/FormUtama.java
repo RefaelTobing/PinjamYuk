@@ -24,7 +24,7 @@ public class FormUtama extends JFrame {
     private final Pengguna pengguna;
 
     public FormUtama(KonteksAplikasi konteks, Pengguna pengguna) {
-        super("SIPINJAM - " + pengguna.tampilkanProfil());
+        super("PinjamYuk - " + pengguna.tampilkanProfil());
         this.konteks = konteks;
         this.pengguna = pengguna;
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

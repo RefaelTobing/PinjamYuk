@@ -6,7 +6,7 @@ import javax.swing.UIManager;
 import sipinjam.tampilan.FormLogin;
 import sipinjam.tampilan.KomponenUI;
 
-/** Kelas utama aplikasi SIPINJAM. */
+/** Kelas utama aplikasi PinjamYuk. */
 public class AplikasiSipinjam {
 
     public static void main(String[] args) {

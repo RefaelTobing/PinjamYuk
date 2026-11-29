@@ -51,7 +51,7 @@ public class UjiSkenario {
         DosenPembina pembina = (DosenPembina) k.getRepoPengguna().cariUsername("pembina");
         Mahasiswa mhs = (Mahasiswa) k.getRepoPengguna().cariUsername("mahasiswa");
 
-        System.out.println("=== UJI SKENARIO SIPINJAM ===");
+        System.out.println("=== UJI SKENARIO PinjamYuk ===");
         System.out.println("Folder data uji : " + Paths.get(folder).toAbsolutePath());
         System.out.println("Tanggal acuan   : " + h);
         System.out.println();

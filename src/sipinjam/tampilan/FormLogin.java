@@ -27,7 +27,7 @@ public class FormLogin extends JFrame {
     private final JPasswordField password = new JPasswordField(20);
 
     public FormLogin(KonteksAplikasi konteks) {
-        super("SIPINJAM - Masuk");
+        super("PinjamYuk - Masuk");
         this.konteks = konteks;
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setMinimumSize(new Dimension(460, 360));
@@ -41,7 +41,7 @@ public class FormLogin extends JFrame {
         akar.setBorder(BorderFactory.createEmptyBorder(20, 24, 20, 24));
         akar.setBackground(new java.awt.Color(245, 247, 250));
 
-        JLabel judul = new JLabel("SIPINJAM");
+        JLabel judul = new JLabel("PinjamYuk");
         judul.setFont(new Font("SansSerif", Font.BOLD, 26));
         judul.setForeground(KomponenUI.BIRU);
         JLabel sub = new JLabel("Sistem Peminjaman Inventaris, Sarana Prasarana, dan Ruangan Kampus");
