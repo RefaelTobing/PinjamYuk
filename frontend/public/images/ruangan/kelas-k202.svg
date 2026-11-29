@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bgK2" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0FDF4"/>
+      <stop offset="100%" stop-color="#DCFCE7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bgK2)"/>
+  <rect x="0" y="340" width="800" height="110" fill="#CBD5E1"/>
+  <line x1="0" y1="340" x2="800" y2="340" stroke="#94A3B8" stroke-width="2"/>
+
+  <!-- Sunlit Window Left -->
+  <rect x="45" y="95" width="120" height="165" rx="8" fill="#E0F2FE" stroke="#94A3B8" stroke-width="4"/>
+  <line x1="105" y1="95" x2="105" y2="260" stroke="#94A3B8" stroke-width="3"/>
+  <line x1="45" y1="177" x2="165" y2="177" stroke="#94A3B8" stroke-width="3"/>
+
+  <!-- Smartboard / Projector -->
+  <rect x="215" y="95" width="480" height="150" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="4"/>
+  <rect x="235" y="112" width="240" height="116" rx="4" fill="#ECFDF5"/>
+  <circle cx="305" cy="170" r="32" fill="#10B981" opacity="0.25"/>
+  <path d="M355 145 H455 M355 168 H435 M355 191 H445" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+  <path d="M510 140 H660 M510 162 H635 M510 184 H650" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Classroom Desks -->
+  <rect x="140" y="275" width="160" height="14" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="155" y="289" width="10" height="51" fill="#64748B"/>
+  <rect x="275" y="289" width="10" height="51" fill="#64748B"/>
+  <rect x="175" y="295" width="90" height="12" rx="4" fill="#059669"/>
+
+  <rect x="350" y="275" width="160" height="14" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="365" y="289" width="10" height="51" fill="#64748B"/>
+  <rect x="485" y="289" width="10" height="51" fill="#64748B"/>
+  <rect x="385" y="295" width="90" height="12" rx="4" fill="#059669"/>
+
+  <rect x="560" y="275" width="160" height="14" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="575" y="289" width="10" height="51" fill="#64748B"/>
+  <rect x="695" y="289" width="10" height="51" fill="#64748B"/>
+  <rect x="595" y="295" width="90" height="12" rx="4" fill="#059669"/>
+
+  <!-- Label Pill -->
+  <rect x="40" y="32" width="315" height="36" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+  <circle cx="62" cy="50" r="6" fill="#059669"/>
+  <text x="78" y="55" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1E293B">PSDKU-LA.K-202 • Ruang Kelas</text>
+</svg>

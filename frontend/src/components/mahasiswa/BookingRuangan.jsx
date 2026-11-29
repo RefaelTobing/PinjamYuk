@@ -1,9 +1,51 @@
 import React, { useState, useMemo } from 'react';
 import { 
   Calendar, Clock, Users, AlertTriangle, 
-  ChevronRight, Check
+  ChevronRight, Check, Building2, Monitor, Mic, DoorOpen
 } from 'lucide-react';
 import { formatTanggal } from '../../services/api';
+
+const KATEGORI_RUANGAN = [
+  { id: 'SEMUA', label: 'Semua Ruangan' },
+  { id: 'LABORATORIUM', label: 'Laboratorium', icon: Monitor },
+  { id: 'STUDIO', label: 'Studio', icon: Mic },
+  { id: 'KELAS', label: 'Kelas', icon: DoorOpen }
+];
+
+const GAMBAR_RUANGAN = {
+  'PSDKU-LA.L-104': '/images/ruangan/lab-pemrograman.jpg',
+  'PSDKU-LA.L-105': '/images/ruangan/lab-multimedia.jpg',
+  'PSDKU-LA.L-205': '/images/ruangan/lab-jaringan.svg',
+  'PSDKU-LA.S-204': '/images/ruangan/studio-multimedia.svg',
+  'PSDKU-LA.K-201': '/images/ruangan/kelas-k201.svg',
+  'PSDKU-LA.K-202': '/images/ruangan/kelas-k202.svg',
+  'PSDKU-LA.K-203': '/images/ruangan/kelas-k203.svg'
+};
+
+function getKategoriRuangan(r) {
+  const kode = (r?.kode || '').toUpperCase();
+  const nama = (r?.nama || '').toLowerCase();
+  if (kode.includes('.L-') || nama.includes('laboratorium') || nama.includes('lab')) {
+    return 'LABORATORIUM';
+  }
+  if (kode.includes('.S-') || nama.includes('studio')) {
+    return 'STUDIO';
+  }
+  if (kode.includes('.K-') || nama.includes('kelas')) {
+    return 'KELAS';
+  }
+  return 'LAINNYA';
+}
+
+function getLantaiRuangan(r) {
+  const fasilitas = r?.fasilitas || '';
+  const match = fasilitas.match(/Lantai\s+\d+/i);
+  if (match) return match[0];
+  const kode = (r?.kode || '').toUpperCase();
+  const numMatch = kode.match(/(\d)\d{2}$/);
+  if (numMatch) return `Lantai ${numMatch[1]}`;
+  return null;
+}
 
 export default function BookingRuangan({
   user,
@@ -22,6 +64,32 @@ export default function BookingRuangan({
   const [jumlahPeserta, setJumlahPeserta] = useState(20);
   const [keperluan, setKeperluan] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [kategoriFilter, setKategoriFilter] = useState('SEMUA');
+
+  const groupedRuangan = useMemo(() => {
+    const groups = {
+      LABORATORIUM: [],
+      STUDIO: [],
+      KELAS: [],
+      LAINNYA: []
+    };
+    ruanganList.forEach((r) => {
+      groups[getKategoriRuangan(r)].push(r);
+    });
+    return groups;
+  }, [ruanganList]);
+
+  const visibleGroups = useMemo(() => {
+    const order = [
+      { key: 'LABORATORIUM', title: 'Laboratorium', icon: Monitor },
+      { key: 'STUDIO', title: 'Studio', icon: Mic },
+      { key: 'KELAS', title: 'Ruang Kelas', icon: DoorOpen },
+      { key: 'LAINNYA', title: 'Ruangan Lainnya', icon: Building2 }
+    ];
+    return order
+      .filter((g) => (kategoriFilter === 'SEMUA' || kategoriFilter === g.key) && groupedRuangan[g.key].length > 0)
+      .map((g) => ({ ...g, items: groupedRuangan[g.key] }));
+  }, [groupedRuangan, kategoriFilter]);
 
   // Batas minimum tanggal booking sesuai aturan bisnis kampus (minimal H-3)
   const minDate = useMemo(() => {
@@ -154,51 +222,115 @@ export default function BookingRuangan({
       {/* 2. DAFTAR PILIHAN RUANGAN (CARDS SELECTION)               */}
       {/* ========================================================= */}
       <div className="mb-8">
-        <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">
-          1. Pilih Fasilitas Ruangan:
-        </label>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {ruanganList.map((r) => {
-            const isSelected = selectedRuangan?.kode === r.kode;
-            return (
-              <div
-                key={r.kode}
-                onClick={() => {
-                  setSelectedRuangan(r);
-                  setSelectedSlots([]);
-                }}
-                className={`p-5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
-                  isSelected
-                    ? 'bg-blue-50/60 border-blue-600 ring-2 ring-blue-600/20 shadow-sm'
-                    : 'bg-white border-slate-200/80 hover:border-slate-300 hover:shadow-xs'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
-                      {r.kode}
-                    </span>
-                    {isSelected && (
-                      <span className="flex items-center gap-1 text-[11px] font-bold text-blue-700 bg-blue-100/80 px-2 py-0.5 rounded-full">
-                        <Check size={12} strokeWidth={3} />
-                        <span>Dipilih</span>
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="font-extrabold text-base text-slate-900 mb-1">
-                    {r.nama}
-                  </h3>
-                  <p className="text-xs text-slate-500 mb-3">
-                    {r.fasilitas || 'Fasilitas standar pertemuan'}
-                  </p>
-                </div>
-
-                <div className="pt-3 border-t border-slate-100/80 flex items-center justify-between text-xs">
-                  <span className="text-slate-400">Kapasitas Fisik:</span>
-                  <span className="font-bold text-slate-800 flex items-center gap-1">
-                    <Users size={14} className="text-slate-500" />
-                    {r.kapasitas} Orang
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider">
+            1. Pilih Fasilitas Ruangan ({ruanganList.length} Ruangan):
+          </label>
+          <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+            {KATEGORI_RUANGAN.map((kat) => {
+              const count = kat.id === 'SEMUA' ? ruanganList.length : (groupedRuangan[kat.id]?.length || 0);
+              const active = kategoriFilter === kat.id;
+              return (
+                <button
+                  key={kat.id}
+                  type="button"
+                  onClick={() => setKategoriFilter(kat.id)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
+                    active
+                      ? 'bg-white text-blue-700 shadow-2xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <span>{kat.label}</span>
+                  <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${active ? 'bg-blue-50 text-blue-700' : 'bg-slate-200/70 text-slate-500'}`}>
+                    {count}
                   </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="space-y-6">
+          {visibleGroups.map((group) => {
+            const GroupIcon = group.icon;
+            return (
+              <div key={group.key}>
+                <div className="flex items-center gap-2 mb-3">
+                  <GroupIcon size={15} className="text-blue-600" />
+                  <h2 className="text-xs font-extrabold text-slate-700 uppercase tracking-wider">
+                    {group.title}
+                  </h2>
+                  <span className="text-[11px] font-semibold text-slate-400">
+                    ({group.items.length})
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {group.items.map((r) => {
+                    const isSelected = selectedRuangan?.kode === r.kode;
+                    const lantai = getLantaiRuangan(r);
+                    const gambar = GAMBAR_RUANGAN[r.kode];
+                    return (
+                      <div
+                        key={r.kode}
+                        onClick={() => {
+                          setSelectedRuangan(r);
+                          setSelectedSlots([]);
+                        }}
+                        className={`rounded-2xl border transition-all cursor-pointer flex flex-col justify-between overflow-hidden ${
+                          isSelected
+                            ? 'bg-blue-50/60 border-blue-600 ring-2 ring-blue-600/20 shadow-sm'
+                            : 'bg-white border-slate-200/80 hover:border-slate-300 hover:shadow-xs'
+                        }`}
+                      >
+                        <div>
+                          {gambar && (
+                            <div className="h-36 w-full overflow-hidden bg-slate-100 border-b border-slate-100">
+                              <img
+                                src={gambar}
+                                alt={r.nama}
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
+                          )}
+                          <div className="p-5 pb-0">
+                            <div className="flex items-center justify-between gap-2 mb-2">
+                              <span className="text-[11px] font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-mono">
+                                {r.kode}
+                              </span>
+                              <div className="flex items-center gap-1.5">
+                                {lantai && (
+                                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+                                    {lantai}
+                                  </span>
+                                )}
+                                {isSelected && (
+                                  <span className="flex items-center gap-1 text-[11px] font-bold text-blue-700 bg-blue-100/80 px-2 py-0.5 rounded-full">
+                                    <Check size={12} strokeWidth={3} />
+                                    <span>Dipilih</span>
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                            <h3 className="font-extrabold text-base text-slate-900 mb-1">
+                              {r.nama}
+                            </h3>
+                            <p className="text-xs text-slate-500 mb-3">
+                              {r.fasilitas || 'Fasilitas standar pertemuan'}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="mx-5 mb-5 pt-3 border-t border-slate-100/80 flex items-center justify-between text-xs">
+                          <span className="text-slate-400">Kapasitas Fisik:</span>
+                          <span className="font-bold text-slate-800 flex items-center gap-1">
+                            <Users size={14} className="text-slate-500" />
+                            {r.kapasitas} Orang
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             );

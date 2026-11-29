@@ -417,9 +417,8 @@ public class PenyimpananData {
 
     // ------------------------------------------------------------------ data contoh
     private void isiDataContoh() {
-        KategoriBarang elektronik = new KategoriBarang("ELK", "Elektronik");
-        KategoriBarang alatLab = new KategoriBarang("LAB", "Alat Laboratorium");
-        KategoriBarang furnitur = new KategoriBarang("FUR", "Furnitur");
+        KategoriBarang mmb = new KategoriBarang("MMB", "Multimedia Broadcasting");
+        KategoriBarang ti = new KategoriBarang("TI", "Teknik Informatika");
         KategoriBarang ruang = new KategoriBarang("RNG", "Ruangan");
 
         repoPengguna.tambah(new PetugasSarpras("U001", "Bagian Sarana Prasarana", "petugas",
@@ -431,16 +430,33 @@ public class PenyimpananData {
         repoPengguna.tambah(new Mahasiswa("U004", "Rekan Satu Tim", "mahasiswa2", "mahasiswa123",
                 "220411100002", "D3 Teknik Informatika", "081234567891", true));
 
-        repoBarang.tambah(new BarangElektronik("PJK-01", "Proyektor Epson", elektronik, 3, 6500000, true));
-        repoBarang.tambah(new BarangElektronik("SND-01", "Pengeras Suara", elektronik, 2, 2500000, true));
-        repoBarang.tambah(new BarangFurnitur("KRS-01", "Kursi Lipat", furnitur, 40, 150000, false));
-        repoBarang.tambah(new BarangFurnitur("MEJ-01", "Meja Lipat", furnitur, 10, 350000, false));
-        repoBarang.tambah(new AlatLaboratorium("JAS-01", "Jas Laboratorium", alatLab, 15, 120000, false));
-        repoBarang.tambah(new AlatLaboratorium("MIK-01", "Mikroskop", alatLab, 4, 4500000, true));
+        repoBarang.tambah(new BarangElektronik("MMB-01", "Kamera Mirrorless", mmb, 2, 8500000, true));
+        repoBarang.tambah(new BarangFurnitur("MMB-02", "Tripod Video", mmb, 2, 750000, false));
+        repoBarang.tambah(new BarangElektronik("MMB-03", "LED Lighting", mmb, 2, 1200000, false));
+        repoBarang.tambah(new BarangElektronik("MMB-04", "Wireless Microphone", mmb, 4, 1500000, true));
+        repoBarang.tambah(new BarangElektronik("MMB-05", "Capture Card", mmb, 4, 950000, false));
+        repoBarang.tambah(new BarangElektronik("MMB-06", "Proyektor MMB", mmb, 5, 6500000, true));
 
-        repoBarang.tambah(new Ruangan("R-101", "Ruang Rapat", ruang, 20, "AC, proyektor, whiteboard"));
-        repoBarang.tambah(new Ruangan("R-102", "Aula Kampus", ruang, 100, "AC, sound system, panggung"));
-        repoBarang.tambah(new Ruangan("R-103", "Ruang Kelas 3A", ruang, 40, "AC, proyektor"));
+        repoBarang.tambah(new AlatLaboratorium("TI-01", "Mikrotik", ti, 9, 1800000, true));
+        repoBarang.tambah(new AlatLaboratorium("TI-02", "Kabel LAN", ti, 30, 50000, false));
+        repoBarang.tambah(new AlatLaboratorium("TI-03", "Crimping Tool", ti, 5, 250000, false));
+        repoBarang.tambah(new BarangFurnitur("TI-04", "Kabel HDMI", ti, 10, 120000, false));
+        repoBarang.tambah(new BarangElektronik("TI-05", "Projector TI", ti, 5, 6500000, true));
+
+        repoBarang.tambah(new Ruangan("PSDKU-LA.L-104", "Laboratorium Pemrograman", ruang, 40,
+                "Lantai 1, PC Praktikum, Proyektor, AC, Whiteboard"));
+        repoBarang.tambah(new Ruangan("PSDKU-LA.L-105", "Laboratorium Multimedia", ruang, 35,
+                "Lantai 1, Workstation Desain, Proyektor, AC"));
+        repoBarang.tambah(new Ruangan("PSDKU-LA.L-205", "Laboratorium Jaringan", ruang, 35,
+                "Lantai 2, Perangkat Jaringan, PC Praktikum, Proyektor, AC"));
+        repoBarang.tambah(new Ruangan("PSDKU-LA.S-204", "Studio Multimedia", ruang, 20,
+                "Lantai 2, Kamera, Lighting, Audio Mixer, AC"));
+        repoBarang.tambah(new Ruangan("PSDKU-LA.K-201", "Ruang Kelas K-201", ruang, 40,
+                "Lantai 2, Proyektor, AC, Whiteboard"));
+        repoBarang.tambah(new Ruangan("PSDKU-LA.K-202", "Ruang Kelas K-202", ruang, 40,
+                "Lantai 2, Proyektor, AC, Whiteboard"));
+        repoBarang.tambah(new Ruangan("PSDKU-LA.K-203", "Ruang Kelas K-203", ruang, 40,
+                "Lantai 2, Proyektor, AC, Whiteboard"));
     }
 
     public String getPesanTerakhir() {

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="rack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <!-- Subtle Grid -->
+  <g stroke="#BFDBFE" stroke-width="1" opacity="0.5">
+    <path d="M0 90 H800 M0 180 H800 M0 270 H800 M0 360 H800"/>
+    <path d="M160 0 V450 M320 0 V450 M480 0 V450 M640 0 V450"/>
+  </g>
+  <!-- Floor -->
+  <rect x="0" y="340" width="800" height="110" fill="#E2E8F0"/>
+  <line x1="0" y1="340" x2="800" y2="340" stroke="#CBD5E1" stroke-width="2"/>
+
+  <!-- Network Rack Left -->
+  <rect x="85" y="75" width="160" height="265" rx="10" fill="url(#rack)" stroke="#334155" stroke-width="3"/>
+  <!-- Rack Units (Switches & Routers) -->
+  <rect x="100" y="95" width="130" height="32" rx="4" fill="#334155"/>
+  <circle cx="114" cy="111" r="4" fill="#22C55E"/>
+  <circle cx="128" cy="111" r="4" fill="#22C55E"/>
+  <circle cx="142" cy="111" r="4" fill="#38BDF8"/>
+  <rect x="165" y="104" width="52" height="14" rx="2" fill="#1E293B"/>
+
+  <rect x="100" y="138" width="130" height="32" rx="4" fill="#334155"/>
+  <circle cx="114" cy="154" r="4" fill="#22C55E"/>
+  <circle cx="128" cy="154" r="4" fill="#F59E0B"/>
+  <circle cx="142" cy="154" r="4" fill="#22C55E"/>
+  <rect x="165" y="147" width="52" height="14" rx="2" fill="#1E293B"/>
+
+  <rect x="100" y="181" width="130" height="32" rx="4" fill="#334155"/>
+  <circle cx="114" cy="197" r="4" fill="#38BDF8"/>
+  <circle cx="128" cy="197" r="4" fill="#22C55E"/>
+  <circle cx="142" cy="197" r="4" fill="#22C55E"/>
+  <rect x="165" y="190" width="52" height="14" rx="2" fill="#1E293B"/>
+
+  <rect x="100" y="224" width="130" height="90" rx="4" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+  <path d="M115 245 H215 M115 262 H215 M115 279 H215 M115 296 H215" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Network Cables -->
+  <path d="M245 111 C295 111, 295 255, 340 255" stroke="#2563EB" stroke-width="3.5" stroke-dasharray="6 4"/>
+  <path d="M245 154 C300 154, 300 255, 515 255" stroke="#0EA5E9" stroke-width="3.5" stroke-dasharray="6 4"/>
+
+  <!-- Lab Desk & Monitors -->
+  <rect x="300" y="255" width="420" height="18" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="325" y="273" width="12" height="67" fill="#94A3B8"/>
+  <rect x="683" y="273" width="12" height="67" fill="#94A3B8"/>
+
+  <!-- Monitor 1 -->
+  <rect x="335" y="145" width="150" height="92" rx="8" fill="#0F172A" stroke="#334155" stroke-width="3"/>
+  <rect x="343" y="153" width="134" height="76" rx="4" fill="#1E293B"/>
+  <!-- Topology Graphic on Screen 1 -->
+  <circle cx="375" cy="191" r="10" fill="#3B82F6"/>
+  <circle cx="410" cy="172" r="9" fill="#10B981"/>
+  <circle cx="410" cy="210" r="9" fill="#10B981"/>
+  <circle cx="445" cy="191" r="10" fill="#6366F1"/>
+  <line x1="384" y1="186" x2="402" y2="176" stroke="#93C5FD" stroke-width="2"/>
+  <line x1="384" y1="196" x2="402" y2="206" stroke="#93C5FD" stroke-width="2"/>
+  <line x1="418" y1="176" x2="436" y2="186" stroke="#93C5FD" stroke-width="2"/>
+  <line x1="418" y1="206" x2="436" y2="196" stroke="#93C5FD" stroke-width="2"/>
+  <rect x="402" y="237" width="16" height="18" fill="#475569"/>
+  <rect x="385" y="250" width="50" height="5" rx="2" fill="#475569"/>
+
+  <!-- Monitor 2 -->
+  <rect x="530" y="145" width="150" height="92" rx="8" fill="#0F172A" stroke="#334155" stroke-width="3"/>
+  <rect x="538" y="153" width="134" height="76" rx="4" fill="#0F172A"/>
+  <!-- Terminal Lines on Screen 2 -->
+  <path d="M550 170 H610 M550 183 H645 M550 196 H595 M550 209 H630" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+  <rect x="597" y="237" width="16" height="18" fill="#475569"/>
+  <rect x="580" y="250" width="50" height="5" rx="2" fill="#475569"/>
+
+  <!-- Label Pill -->
+  <rect x="300" y="34" width="320" height="36" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <circle cx="322" cy="52" r="6" fill="#2563EB"/>
+  <text x="338" y="57" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1E293B">PSDKU-LA.L-205 • Lab Jaringan</text>
+</svg>

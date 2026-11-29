@@ -96,16 +96,16 @@ public class UjiSkenario {
         Mahasiswa a = mahasiswa(k, "uji_a");
         Mahasiswa b = mahasiswa(k, "uji_b");
         Mahasiswa c = mahasiswa(k, "uji_c");
-        Barang proyektor = k.getRepoBarang().cari("PJK-01");
+        Barang proyektor = k.getRepoBarang().cari("MMB-06");
         try {
-            Peminjaman p = k.getLayanan().ajukanBarang(a, detail(proyektor, 3),
+            Peminjaman p = k.getLayanan().ajukanBarang(a, detail(proyektor, 5),
                     h.plusDays(20), h.plusDays(21), "Uji stok penuh", h);
             k.getLayanan().setujuiPembina(p, pembina(k));
             k.getLayanan().verifikasiPetugas(p, true, "");
-            cek("TC-02", "stok 3 unit disetujui untuk tanggal yang sama",
+            cek("TC-02", "stok 5 unit disetujui untuk tanggal yang sama",
                     p.getStatus().name().equals("DISETUJUI"), "status=" + p.getStatus());
         } catch (Exception e) {
-            cek("TC-02", "stok 3 unit disetujui untuk tanggal yang sama", false, e.getMessage());
+            cek("TC-02", "stok 5 unit disetujui untuk tanggal yang sama", false, e.getMessage());
         }
 
         String pesan = "";
@@ -135,14 +135,14 @@ public class UjiSkenario {
     // ------------------------------------------------------------------ TC-04
     private static void tc04(KonteksAplikasi k, LocalDate h) throws Exception {
         Mahasiswa m = mahasiswa(k, "uji_d");
-        Ruangan r = k.getRepoBarang().cariRuangan("R-101");
+        Ruangan r = k.getRepoBarang().cariRuangan("PSDKU-LA.L-104");
         String pesan = "";
         try {
             k.getLayanan().ajukanBooking(m, r, h.plusDays(6), new SlotWaktu(9, 10), 10,
                     "Kegiatan satu", h);
-            k.getLayanan().ajukanBarang(m, detail(k.getRepoBarang().cari("KRS-01"), 2),
+            k.getLayanan().ajukanBarang(m, detail(k.getRepoBarang().cari("MMB-02"), 1),
                     h.plusDays(6), h.plusDays(7), "Kegiatan dua", h);
-            k.getLayanan().ajukanBarang(m, detail(k.getRepoBarang().cari("MEJ-01"), 1),
+            k.getLayanan().ajukanBarang(m, detail(k.getRepoBarang().cari("TI-04"), 1),
                     h.plusDays(6), h.plusDays(7), "Kegiatan tiga", h);
         } catch (AturanDilanggarException e) {
             pesan = e.getMessage();
@@ -154,7 +154,7 @@ public class UjiSkenario {
     // ------------------------------------------------------------------ TC-09, TC-07
     private static void tc09_dan_tc07(KonteksAplikasi k, LocalDate h, DosenPembina pembina) throws Exception {
         Mahasiswa m = mahasiswa(k, "uji_e");
-        Barang proyektor = k.getRepoBarang().cari("PJK-01");
+        Barang proyektor = k.getRepoBarang().cari("MMB-06");
         Peminjaman p = null;
         try {
             p = k.getLayanan().ajukanBarang(m, detail(proyektor, 1), h.plusDays(30), h.plusDays(31),
@@ -192,7 +192,7 @@ public class UjiSkenario {
     // ------------------------------------------------------------------ TC-08
     private static void tc08(KonteksAplikasi k, LocalDate h) throws Exception {
         Mahasiswa m = mahasiswa(k, "uji_f");
-        Barang jas = k.getRepoBarang().cari("JAS-01");
+        Barang jas = k.getRepoBarang().cari("TI-02");
         try {
             Peminjaman p = k.getLayanan().ajukanBarang(m, detail(jas, 1), h.plusDays(10),
                     h.plusDays(11), "Uji kondisi", h);
@@ -210,7 +210,7 @@ public class UjiSkenario {
     // ------------------------------------------------------------------ TC-05
     private static void tc05(KonteksAplikasi k, LocalDate h) throws Exception {
         Mahasiswa m = mahasiswa(k, "uji_g");
-        Barang jas = k.getRepoBarang().cari("JAS-01");
+        Barang jas = k.getRepoBarang().cari("TI-02");
         String pesan = "";
         try {
             Peminjaman p = k.getLayanan().ajukanBarang(m, detail(jas, 1), h.plusDays(3),
@@ -233,13 +233,13 @@ public class UjiSkenario {
         String pesanBarang = "";
         String pesanRuang = "";
         try {
-            k.getLayanan().ajukanBarang(m, detail(k.getRepoBarang().cari("MEJ-01"), 1), h, h.plusDays(1),
+            k.getLayanan().ajukanBarang(m, detail(k.getRepoBarang().cari("TI-04"), 1), h, h.plusDays(1),
                     "Hari ini", h);
         } catch (AturanDilanggarException e) {
             pesanBarang = e.getMessage();
         }
         try {
-            k.getLayanan().ajukanBooking(m, k.getRepoBarang().cariRuangan("R-103"), h.plusDays(2),
+            k.getLayanan().ajukanBooking(m, k.getRepoBarang().cariRuangan("PSDKU-LA.K-201"), h.plusDays(2),
                     new SlotWaktu(9, 10), 5, "H-2", h);
         } catch (AturanDilanggarException e) {
             pesanRuang = e.getMessage();
@@ -253,7 +253,7 @@ public class UjiSkenario {
     private static void tc10_tc11(KonteksAplikasi k, LocalDate h) throws Exception {
         Mahasiswa a = mahasiswa(k, "uji_i");
         Mahasiswa b = mahasiswa(k, "uji_j");
-        Ruangan r = k.getRepoBarang().cariRuangan("R-101");
+        Ruangan r = k.getRepoBarang().cariRuangan("PSDKU-LA.L-104");
         try {
             BookingRuangan b1 = k.getLayanan().ajukanBooking(a, r, h.plusDays(8),
                     new SlotWaktu(9, 11), 10, "Kegiatan pagi", h);
@@ -289,7 +289,7 @@ public class UjiSkenario {
     // ------------------------------------------------------------------ TC-12
     private static void tc12(KonteksAplikasi k, LocalDate h) throws Exception {
         Mahasiswa m = mahasiswa(k, "uji_k");
-        Ruangan r = k.getRepoBarang().cariRuangan("R-102");
+        Ruangan r = k.getRepoBarang().cariRuangan("PSDKU-LA.S-204");
         String pesanAwal = "";
         String pesanAkhir = "";
         try {
@@ -314,7 +314,7 @@ public class UjiSkenario {
     // ------------------------------------------------------------------ TC-13
     private static void tc13(KonteksAplikasi k, LocalDate h) throws Exception {
         Mahasiswa m = mahasiswa(k, "uji_l");
-        Ruangan r = k.getRepoBarang().cariRuangan("R-103");
+        Ruangan r = k.getRepoBarang().cariRuangan("PSDKU-LA.K-201");
         String pesan = "";
         try {
             k.getLayanan().ajukanBooking(m, r, h.plusDays(10), new SlotWaktu(13, 15), 45,
@@ -331,7 +331,7 @@ public class UjiSkenario {
     // ------------------------------------------------------------------ TC-14
     private static void tc14(KonteksAplikasi k, LocalDate h) throws Exception {
         Mahasiswa m = mahasiswa(k, "uji_m");
-        Ruangan r = k.getRepoBarang().cariRuangan("R-102");
+        Ruangan r = k.getRepoBarang().cariRuangan("PSDKU-LA.S-204");
         try {
             BookingRuangan b = k.getLayanan().ajukanBooking(m, r, h.plusDays(11),
                     new SlotWaktu(8, 10), 20, "Kegiatan batal", h);
@@ -351,7 +351,7 @@ public class UjiSkenario {
     private static void tc15(KonteksAplikasi k, LocalDate h) throws Exception {
         Mahasiswa a = mahasiswa(k, "uji_n");
         Mahasiswa b = mahasiswa(k, "uji_o");
-        Ruangan r = k.getRepoBarang().cariRuangan("R-101");
+        Ruangan r = k.getRepoBarang().cariRuangan("PSDKU-LA.L-104");
         try {
             BookingRuangan b1 = k.getLayanan().ajukanBooking(a, r, h.plusDays(12),
                     new SlotWaktu(14, 16), 10, "Ditolak petugas", h);
@@ -373,7 +373,7 @@ public class UjiSkenario {
     private static void tc18(KonteksAplikasi k, LocalDate h, DosenPembina pembina, Mahasiswa mhs) throws Exception {
         Peminjaman biasa = null;
         try {
-            biasa = k.getLayanan().ajukanBarang(mhs, detail(k.getRepoBarang().cari("KRS-01"), 1),
+            biasa = k.getLayanan().ajukanBarang(mhs, detail(k.getRepoBarang().cari("MMB-02"), 1),
                     h.plusDays(13), h.plusDays(14), "Tanpa persetujuan pembina", h);
         } catch (AturanDilanggarException e) {
             cek("TC-18", "pembina tidak dapat menyetujui pengajuan yang tidak memerlukan persetujuan",
@@ -409,9 +409,9 @@ public class UjiSkenario {
                 jenis.size() == 3 && tarifBeda, "jenis=" + jenis + " tarif=" + tarif[0] + ","
                 + tarif[1] + "," + tarif[2]);
 
-        boolean hierarki = (k.getRepoBarang().cari("R-101") instanceof Barang)
-                && k.getRepoBarang().cari("R-101").dikelolaPerSlot()
-                && !k.getRepoBarang().cari("PJK-01").dikelolaPerSlot();
+        boolean hierarki = (k.getRepoBarang().cari("PSDKU-LA.L-104") instanceof Barang)
+                && k.getRepoBarang().cari("PSDKU-LA.L-104").dikelolaPerSlot()
+                && !k.getRepoBarang().cari("MMB-06").dikelolaPerSlot();
         cek("OOP-2", "overriding dikelolaPerSlot membedakan ruangan dan barang", hierarki, "");
 
         SlotWaktu a = new SlotWaktu(9, 11);
