@@ -17,16 +17,30 @@ Aplikasi desktop Java (Swing) untuk mengelola dua jenis sumber daya kampus:
 - Riwayat, rekap peminjaman per kategori, tingkat keterlambatan, utilisasi ruangan per jam.
 - Penyimpanan berkas teks berpemisah pada folder `data/`, dimuat otomatis saat aplikasi mulai.
 
-## Akun contoh
+## Peran Pengguna & Akun Contoh
 
-Data contoh dibuat otomatis saat aplikasi pertama kali dijalankan:
+PinjamYuk memiliki **3 peran pengguna** (`MAHASISWA`, `PEMBINA`, `PETUGAS`). Data akun contoh berikut dibuat otomatis saat aplikasi pertama kali dijalankan:
 
-| Peran | Username | Kata sandi |
+| Peran | Username | Kata sandi | Hak Akses Utama |
+| --- | --- | --- | --- |
+| **Petugas Sarana dan Prasarana** (`PETUGAS`) | `petugas` | `petugas123` | Verifikasi pengajuan & serah terima barang/ruangan, kelola master data, lihat laporan & monitoring |
+| **Dosen Pembina** (`PEMBINA`) | `pembina` | `pembina123` | Menyetujui/menolak pengajuan barang khusus yang membutuhkan persetujuan pembina |
+| **Mahasiswa** (`MAHASISWA`) | `mahasiswa` | `mahasiswa123` | Meminjam barang inventaris, booking ruangan, melihat riwayat & denda |
+| **Mahasiswa kedua** (`MAHASISWA`) | `mahasiswa2` | `mahasiswa123` | Akun mahasiswa tambahan untuk simulasi bentrok jadwal/stok antar pengguna |
+
+> Mahasiswa baru juga dapat mendaftar akun sendiri melalui tab **Daftar** di halaman login Mahasiswa (`/`).
+
+## Cara Mengakses Halaman & Portal Login
+
+Pada versi web (`http://localhost:5173`), masing-masing peran memiliki **portal login terpisah** berdasarkan URL path. Setiap akun hanya bisa masuk melalui portal yang sesuai dengan perannya:
+
+| Peran | URL Portal Login | Halaman / Menu Setelah Login |
 | --- | --- | --- |
-| Petugas Sarana dan Prasarana | `petugas` | `petugas123` |
-| Dosen Pembina | `pembina` | `pembina123` |
-| Mahasiswa | `mahasiswa` | `mahasiswa123` |
-| Mahasiswa kedua | `mahasiswa2` | `mahasiswa123` |
+| **Mahasiswa** | `http://localhost:5173/` | **Katalog Barang**, **Booking Ruangan**, **Riwayat** |
+| **Petugas Sarpras** | `http://localhost:5173/login-petugas` | **Verifikasi & Sirkulasi**, **Master Data**, **Laporan & Monitoring** |
+| **Dosen Pembina** | `http://localhost:5173/login-pembina` | **Antrean Persetujuan**, **Riwayat** |
+
+> **Tips:** Jika ingin menguji alur persetujuan secara bersamaan (misalnya Mahasiswa mengajukan lalu Petugas/Pembina menyetujui), buka portal masing-masing di tab berbeda atau mode Incognito agar sesi login di `localStorage` tidak saling menimpa.
 
 ## Prasyarat
 
