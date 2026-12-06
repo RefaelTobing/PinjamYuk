@@ -273,7 +273,8 @@ public class PenyimpananData {
                     PemisahBaris.tanggal(p.getTanggalMulai()),
                     PemisahBaris.tanggal(p.getTanggalSelesai()),
                     p.getStatus().name(), p.getIdPembina(), p.getCatatanPetugas(),
-                    tanggalKembali, lunas, p.getFotoSerahTerima()));
+                    tanggalKembali, lunas, p.getFotoSerahTerima(),
+                    p.getRuangan() == null ? "" : p.getRuangan().getKode()));
         }
         return baris;
     }
@@ -311,6 +312,9 @@ public class PenyimpananData {
                 p.setCatatanPetugas(k[8]);
                 if (k.length > 11) {
                     p.setFotoSerahTerima(k[11]);
+                }
+                if (k.length > 12 && !k[12].trim().isEmpty()) {
+                    p.setRuangan(repoBarang.cariRuangan(k[12].trim()));
                 }
                 StatusPeminjaman status = StatusPeminjaman.valueOf(k[6].trim());
                 if (status != StatusPeminjaman.DIAJUKAN) {

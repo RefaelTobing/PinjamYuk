@@ -31,7 +31,7 @@ echo ============================================================
 where javac >nul 2>&1
 if !ERRORLEVEL! neq 0 (
     echo ============================================================
-    echo [ERROR] 'javac' (JDK) tidak ditemukan di PATH!
+    echo [ERROR] 'javac' ^(JDK^) tidak ditemukan di PATH!
     echo Pasang JDK minimal Java 11: https://adoptium.net/
     echo Pastikan opsi "Add to PATH" dicentang saat instalasi.
     echo ============================================================

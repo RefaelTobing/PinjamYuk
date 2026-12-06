@@ -19,6 +19,8 @@ public class Peminjaman {
     private String catatanPetugas;
     private String idPembina;
     private String fotoSerahTerima;
+    /** Ruangan/kelas yang perlu dibuka satpam untuk kegiatan peminjaman ini (opsional). */
+    private Ruangan ruangan;
     private Pengembalian pengembalian;
 
     public Peminjaman(String id, Mahasiswa pemohon, LocalDate tanggalPengajuan,
@@ -175,6 +177,14 @@ public class Peminjaman {
 
     public void setFotoSerahTerima(String fotoSerahTerima) {
         this.fotoSerahTerima = fotoSerahTerima == null ? "" : fotoSerahTerima.trim();
+    }
+
+    public Ruangan getRuangan() {
+        return ruangan;
+    }
+
+    public void setRuangan(Ruangan ruangan) {
+        this.ruangan = ruangan;
     }
 
     public Pengembalian getPengembalian() {

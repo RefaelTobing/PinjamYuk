@@ -285,6 +285,11 @@ export default function SirkulasiOperasional({
                             <p className="text-[11px] text-slate-500 line-clamp-1">
                               {raw.keperluan}
                             </p>
+                            {raw.namaRuangan && (
+                              <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-2 py-0.5 font-semibold inline-block">
+                                Kelas dibuka: {raw.namaRuangan} ({raw.kodeRuangan})
+                              </p>
+                            )}
                           </div>
                         ) : (
                           <div>
@@ -430,6 +435,20 @@ export default function SirkulasiOperasional({
                   </div>
                 ))}
               </div>
+
+              {serahTarget.namaRuangan && (
+                <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-2">
+                  <Building2 size={15} className="text-amber-600 shrink-0 mt-0.5" />
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 block">
+                      Kelas yang Perlu Dibuka Satpam
+                    </span>
+                    <span className="font-bold text-amber-900">
+                      {serahTarget.namaRuangan} ({serahTarget.kodeRuangan})
+                    </span>
+                  </div>
+                </div>
+              )}
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-2">

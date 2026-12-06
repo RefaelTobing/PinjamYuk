@@ -66,6 +66,19 @@ public class RepositoriPengguna {
     }
 
     public String idBerikutnya() {
-        return String.format("U%03d", daftar.size() + 1);
+        int maks = 0;
+        for (Pengguna u : daftar) {
+            String id = u.getId();
+            if (id != null && id.length() > 1) {
+                try {
+                    int angka = Integer.parseInt(id.substring(1));
+                    if (angka > maks) {
+                        maks = angka;
+                    }
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
+        return String.format("U%03d", maks + 1);
     }
 }

@@ -99,6 +99,7 @@ public class PeminjamanHandler implements HttpHandler {
         String tglMulaiStr = req.get("tanggalMulai") != null ? req.get("tanggalMulai").toString().trim() : "";
         String tglSelesaiStr = req.get("tanggalSelesai") != null ? req.get("tanggalSelesai").toString().trim() : "";
         String keperluan = req.get("keperluan") != null ? req.get("keperluan").toString().trim() : "";
+        String kodeRuangan = req.get("kodeRuangan") != null ? req.get("kodeRuangan").toString().trim() : "";
 
         if (nim.isEmpty() || tglMulaiStr.isEmpty() || tglSelesaiStr.isEmpty() || keperluan.isEmpty()) {
             HttpHelper.kirimError(exchange, 400, "NIM, tanggal mulai, tanggal selesai, dan keperluan wajib diisi", "BAD_REQUEST");
@@ -115,6 +116,16 @@ public class PeminjamanHandler implements HttpHandler {
         if (pemohon == null) {
             HttpHelper.kirimError(exchange, 404, "Mahasiswa dengan NIM '" + nim + "' tidak ditemukan", "NOT_FOUND");
             return;
+        }
+
+        Ruangan ruangan = null;
+        if (!kodeRuangan.isEmpty()) {
+            ruangan = konteks.getRepoBarang().cariRuangan(kodeRuangan);
+            if (ruangan == null) {
+                HttpHelper.kirimError(exchange, 404,
+                        "Ruangan dengan kode '" + kodeRuangan + "' tidak ditemukan", "NOT_FOUND");
+                return;
+            }
         }
 
         LocalDate tglMulai = LocalDate.parse(tglMulaiStr);
@@ -148,7 +159,7 @@ public class PeminjamanHandler implements HttpHandler {
             }
         }
 
-        Peminjaman hasil = konteks.getLayanan().ajukanBarang(pemohon, detailList, tglMulai, tglSelesai, keperluan, konteks.hariIni());
+        Peminjaman hasil = konteks.getLayanan().ajukanBarang(pemohon, detailList, tglMulai, tglSelesai, keperluan, ruangan, konteks.hariIni());
         HttpHelper.kirimSukses(exchange, 201, "Pengajuan peminjaman barang berhasil dibuat", petakanPeminjaman(hasil));
     }
 
@@ -264,6 +275,8 @@ public class PeminjamanHandler implements HttpHandler {
         map.put("butuhPembina", p.butuhPersetujuanPembina());
         map.put("fotoSerahTerima", (p.getFotoSerahTerima() != null && !p.getFotoSerahTerima().isEmpty())
                 ? "/api/peminjaman/" + p.getId() + "/foto" : "");
+        map.put("kodeRuangan", p.getRuangan() != null ? p.getRuangan().getKode() : "");
+        map.put("namaRuangan", p.getRuangan() != null ? p.getRuangan().getNama() : "");
 
         List<Map<String, Object>> items = new ArrayList<Map<String, Object>>();
         for (DetailPeminjaman d : p.getDetail()) {

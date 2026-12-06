@@ -104,7 +104,20 @@ public class RepositoriBooking {
     }
 
     public String idBerikutnya() {
-        return String.format("B%04d", daftar.size() + 1);
+        int maks = 0;
+        for (BookingRuangan b : daftar) {
+            String id = b.getId();
+            if (id != null && id.length() > 1) {
+                try {
+                    int angka = Integer.parseInt(id.substring(1));
+                    if (angka > maks) {
+                        maks = angka;
+                    }
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
+        return String.format("B%04d", maks + 1);
     }
 
     public void kosongkan() {

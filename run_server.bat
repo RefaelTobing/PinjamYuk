@@ -37,7 +37,7 @@ REM 1. Cek apakah javac tersedia di PATH
 where javac >nul 2>&1
 if !ERRORLEVEL! neq 0 (
     echo ============================================================
-    echo [ERROR] 'javac' (Java Development Kit / JDK) tidak ditemukan!
+    echo [ERROR] 'javac' ^(Java Development Kit / JDK^) tidak ditemukan!
     echo Kemungkinan penyebab:
     echo 1. JDK belum terpasang di komputer Anda.
     echo 2. JDK sudah terpasang, tetapi folder 'bin' belum masuk ke PATH.

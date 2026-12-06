@@ -48,11 +48,18 @@ public class LayananPeminjaman {
     public Peminjaman ajukanBarang(Mahasiswa pemohon, List<DetailPeminjaman> detail,
                                    LocalDate mulai, LocalDate selesai, String keperluan,
                                    LocalDate hariIni) throws AturanDilanggarException {
+        return ajukanBarang(pemohon, detail, mulai, selesai, keperluan, null, hariIni);
+    }
+
+    public Peminjaman ajukanBarang(Mahasiswa pemohon, List<DetailPeminjaman> detail,
+                                   LocalDate mulai, LocalDate selesai, String keperluan,
+                                   Ruangan ruangan, LocalDate hariIni) throws AturanDilanggarException {
         validator.validasi(KonteksPengajuan.untukBarang(pemohon, mulai, selesai, detail,
                 repoPeminjaman, repoBooking, hariIni));
 
         Peminjaman peminjaman = new Peminjaman(repoPeminjaman.idBerikutnya(), pemohon, hariIni,
                 mulai, selesai, keperluan);
+        peminjaman.setRuangan(ruangan);
         for (DetailPeminjaman baris : detail) {
             peminjaman.tambahDetail(baris);
         }

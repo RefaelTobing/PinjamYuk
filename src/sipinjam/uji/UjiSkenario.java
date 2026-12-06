@@ -427,6 +427,11 @@ public class UjiSkenario {
 
     // ------------------------------------------------------------------ TC-16
     private static void tc16(KonteksAplikasi k, String folder) throws Exception {
+        Peminjaman pertama = k.getRepoPeminjaman().semua().get(0);
+        Ruangan ruanganUji = k.getRepoBarang().daftarRuangan().get(0);
+        pertama.setRuangan(ruanganUji);
+        String kodeRuanganLama = ruanganUji.getKode();
+
         k.getPenyimpanan().simpan();
         int peminjamanLama = k.getRepoPeminjaman().semua().size();
         int bookingLama = k.getRepoBooking().semua().size();
@@ -435,16 +440,20 @@ public class UjiSkenario {
         String statusLama = k.getRepoPeminjaman().semua().get(0).getStatus().name();
 
         KonteksAplikasi muatUlang = new KonteksAplikasi(folder);
+        Peminjaman pertamaMuatUlang = muatUlang.getRepoPeminjaman().semua().get(0);
         boolean sama = muatUlang.getRepoPeminjaman().semua().size() == peminjamanLama
                 && muatUlang.getRepoBooking().semua().size() == bookingLama
                 && muatUlang.getRepoPengguna().semua().size() == penggunaLama
                 && muatUlang.getRepoBarang().semua().size() == barangLama
-                && muatUlang.getRepoPeminjaman().semua().get(0).getStatus().name().equals(statusLama);
-        cek("TC-16", "data dan status tetap sama setelah simpan lalu muat ulang", sama,
+                && pertamaMuatUlang.getStatus().name().equals(statusLama)
+                && pertamaMuatUlang.getRuangan() != null
+                && kodeRuanganLama.equals(pertamaMuatUlang.getRuangan().getKode());
+        cek("TC-16", "data, status, dan ruangan tetap sama setelah simpan lalu muat ulang", sama,
                 "peminjaman " + peminjamanLama + "->" + muatUlang.getRepoPeminjaman().semua().size()
                 + ", booking " + bookingLama + "->" + muatUlang.getRepoBooking().semua().size()
-                + ", detail " + muatUlang.getRepoPeminjaman().semua().get(0).getDetail().size()
-                + " baris");
+                + ", detail " + pertamaMuatUlang.getDetail().size()
+                + " baris, ruangan " + kodeRuanganLama + "->"
+                + (pertamaMuatUlang.getRuangan() == null ? "-" : pertamaMuatUlang.getRuangan().getKode()));
     }
 
     // ------------------------------------------------------------------ TC-17

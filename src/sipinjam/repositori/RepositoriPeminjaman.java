@@ -119,7 +119,20 @@ public class RepositoriPeminjaman {
     }
 
     public String idBerikutnya() {
-        return String.format("P%04d", daftar.size() + 1);
+        int maks = 0;
+        for (Peminjaman p : daftar) {
+            String id = p.getId();
+            if (id != null && id.length() > 1) {
+                try {
+                    int angka = Integer.parseInt(id.substring(1));
+                    if (angka > maks) {
+                        maks = angka;
+                    }
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
+        return String.format("P%04d", maks + 1);
     }
 
     /** Dipakai saat memuat data dari berkas. */

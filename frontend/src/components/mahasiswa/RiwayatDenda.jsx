@@ -468,6 +468,15 @@ export default function RiwayatDenda({
                         <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-1 max-w-xs">
                           {raw.keperluan}
                         </p>
+                        {isBarang && raw.namaRuangan && (raw.status === 'DISETUJUI' || raw.status === 'DIPINJAM') && (
+                          <div className="mt-1.5 flex items-start gap-1.5 text-[11px] font-semibold text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-1.5 rounded-lg max-w-xs">
+                            <Building2 size={13} className="mt-0.5 shrink-0 text-amber-600" />
+                            <span>
+                              Silakan ke satpam untuk membuka kelas <b>{raw.namaRuangan}</b>{' '}
+                              <span className="font-mono text-[10px] text-amber-700">({raw.kodeRuangan})</span>
+                            </span>
+                          </div>
+                        )}
                         {isBarang && raw.status === 'DISETUJUI' && (
                           <div className="mt-1 flex flex-wrap items-center gap-1.5">
                             <span className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200/70">
@@ -583,6 +592,28 @@ export default function RiwayatDenda({
             </div>
 
             <div className="p-6 space-y-4 text-xs">
+              {detailModal.type === 'BARANG' &&
+                detailModal.raw.namaRuangan &&
+                (detailModal.raw.status === 'DISETUJUI' || detailModal.raw.status === 'DIPINJAM') && (
+                  <div className="flex items-start gap-3 p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                    <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                      <Building2 size={18} />
+                    </div>
+                    <div>
+                      <p className="text-sm font-extrabold text-amber-900">
+                        Silakan ke satpam untuk membuka kelas
+                      </p>
+                      <p className="text-[11px] text-amber-800 mt-0.5">
+                        Ruangan: <b>{detailModal.raw.namaRuangan}</b>{' '}
+                        <span className="font-mono">({detailModal.raw.kodeRuangan})</span>
+                      </p>
+                      <p className="text-[11px] text-amber-700 mt-0.5">
+                        Jadwal: {formatRentang(detailModal.raw.tanggalMulai, detailModal.raw.tanggalSelesai)}
+                      </p>
+                    </div>
+                  </div>
+                )}
+
               <div className="grid grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
                 <div>
                   <p className="text-[11px] font-semibold text-slate-400 uppercase">Tanggal Pengajuan</p>

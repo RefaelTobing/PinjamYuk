@@ -43,6 +43,7 @@ export default function App() {
   const [cart, setCart] = useState([]); // [{ barang, jumlah }]
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [keperluanPeminjaman, setKeperluanPeminjaman] = useState('');
+  const [ruanganPeminjaman, setRuanganPeminjaman] = useState('');
 
   // Booking states
   const [ruanganList, setRuanganList] = useState([]);
@@ -206,6 +207,7 @@ export default function App() {
         tanggalMulai: tglMulai,
         tanggalSelesai: tglSelesai,
         keperluan: keperluanPeminjaman,
+        kodeRuangan: ruanganPeminjaman,
         items: cart.map(c => ({ kodeBarang: c.barang.kode, jumlah: c.jumlah }))
       };
       await api.ajukanPeminjaman(payload);
@@ -213,6 +215,7 @@ export default function App() {
       setCart([]);
       setIsCartOpen(false);
       setKeperluanPeminjaman('');
+      setRuanganPeminjaman('');
       loadBarang();
       loadRiwayatDanLaporan();
       setActiveTab('riwayat');
@@ -382,22 +385,27 @@ export default function App() {
           <KatalogInventaris
             user={user}
             barangList={barangList}
+            ruanganList={ruanganList}
+            ruanganKelas={ruanganPeminjaman}
+            onRuanganChange={setRuanganPeminjaman}
             tglMulai={tglMulai}
             tglSelesai={tglSelesai}
             onDateChange={(mulai, selesai) => {
               setTglMulai(mulai);
               setTglSelesai(selesai);
             }}
-            onSubmitPeminjaman={async ({ kodeBarang, jumlah, keperluan, tanggalMulai, tanggalSelesai }) => {
+            onSubmitPeminjaman={async ({ kodeBarang, jumlah, keperluan, tanggalMulai, tanggalSelesai, kodeRuangan }) => {
               const payload = {
                 nim: user.nim,
                 tanggalMulai,
                 tanggalSelesai,
                 keperluan,
+                kodeRuangan: kodeRuangan || '',
                 items: [{ kodeBarang, jumlah }]
               };
               await api.ajukanPeminjaman(payload);
               showToast('Pengajuan peminjaman barang berhasil dikirim!');
+              setRuanganPeminjaman('');
               loadBarang();
               loadRiwayatDanLaporan();
               setActiveTab('riwayat');
@@ -566,6 +574,11 @@ export default function App() {
             <p className="text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200 mb-4">
               <b>Keperluan:</b> {reviewModal.data.keperluan}
             </p>
+            {reviewModal.data.kodeRuangan && (
+              <p className="text-xs text-amber-900 bg-amber-50 p-3 rounded-xl border border-amber-200 mb-4">
+                <b>Kelas yang dibuka:</b> {reviewModal.data.namaRuangan} ({reviewModal.data.kodeRuangan})
+              </p>
+            )}
 
             <form onSubmit={(e) => {
               e.preventDefault();
