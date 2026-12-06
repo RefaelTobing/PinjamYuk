@@ -385,27 +385,22 @@ export default function App() {
           <KatalogInventaris
             user={user}
             barangList={barangList}
-            ruanganList={ruanganList}
-            ruanganKelas={ruanganPeminjaman}
-            onRuanganChange={setRuanganPeminjaman}
             tglMulai={tglMulai}
             tglSelesai={tglSelesai}
             onDateChange={(mulai, selesai) => {
               setTglMulai(mulai);
               setTglSelesai(selesai);
             }}
-            onSubmitPeminjaman={async ({ kodeBarang, jumlah, keperluan, tanggalMulai, tanggalSelesai, kodeRuangan }) => {
+            onSubmitPeminjaman={async ({ kodeBarang, jumlah, keperluan, tanggalMulai, tanggalSelesai }) => {
               const payload = {
                 nim: user.nim,
                 tanggalMulai,
                 tanggalSelesai,
                 keperluan,
-                kodeRuangan: kodeRuangan || '',
                 items: [{ kodeBarang, jumlah }]
               };
               await api.ajukanPeminjaman(payload);
               showToast('Pengajuan peminjaman barang berhasil dikirim!');
-              setRuanganPeminjaman('');
               loadBarang();
               loadRiwayatDanLaporan();
               setActiveTab('riwayat');
