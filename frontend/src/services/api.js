@@ -6,6 +6,15 @@ const RAW_BASE_URL =
   'http://localhost:8080/api';
 
 const BASE_URL = RAW_BASE_URL.replace(/\/+$/, '');
+const SERVER_ORIGIN = BASE_URL.replace(/\/api$/, '');
+
+export function resolveApiAssetUrl(path) {
+  if (!path) return '';
+  if (path.startsWith('http://') || path.startsWith('https://') || path.startsWith('data:')) {
+    return path;
+  }
+  return `${SERVER_ORIGIN}${path.startsWith('/') ? path : `/${path}`}`;
+}
 
 async function request(endpoint, options = {}) {
   const url = `${BASE_URL}${endpoint}`;
@@ -114,9 +123,13 @@ export const api = {
     method: 'POST',
     body: JSON.stringify({ setuju, catatan })
   }),
-  serahTerima: (id) => request(`/peminjaman/${id}/serah-terima`, {
+  unggahFotoSerahTerima: (id, fotoSerahTerima) => request(`/peminjaman/${id}/unggah-foto`, {
     method: 'POST',
-    body: JSON.stringify({})
+    body: JSON.stringify({ fotoSerahTerima })
+  }),
+  serahTerima: (id, fotoSerahTerima = '') => request(`/peminjaman/${id}/serah-terima`, {
+    method: 'POST',
+    body: JSON.stringify({ fotoSerahTerima })
   }),
   catatPengembalian: (id, payload) => request(`/peminjaman/${id}/pengembalian`, {
     method: 'POST',

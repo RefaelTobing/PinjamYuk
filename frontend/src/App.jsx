@@ -286,10 +286,23 @@ export default function App() {
     }
   };
 
-  // Petugas Serah Terima
-  const handleSerahTerima = async (id) => {
+  // Mahasiswa unggah foto bukti serah terima
+  const handleUnggahFotoSerahTerima = async (id, fotoSerahTerima) => {
     try {
-      await api.serahTerima(id);
+      const res = await api.unggahFotoSerahTerima(id, fotoSerahTerima);
+      showToast('Foto bukti berhasil dikirim! Menunggu konfirmasi Petugas Sarpras.');
+      await loadRiwayatDanLaporan();
+      return res?.data || null;
+    } catch (e) {
+      showToast(e.message, 'error');
+      return null;
+    }
+  };
+
+  // Petugas Serah Terima
+  const handleSerahTerima = async (id, fotoSerahTerima = '') => {
+    try {
+      await api.serahTerima(id, fotoSerahTerima);
       showToast('Barang berhasil diserahterimakan (Status: DIPINJAM)');
       loadRiwayatDanLaporan();
     } catch (e) {
@@ -435,6 +448,7 @@ export default function App() {
             bookingList={bookingList}
             onCancelPeminjaman={handleBatalPeminjaman}
             onCancelBooking={handleBatalBooking}
+            onUnggahFotoSerahTerima={handleUnggahFotoSerahTerima}
           />
         )}
 

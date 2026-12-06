@@ -1,9 +1,9 @@
 import React, { useState, useMemo } from 'react';
 import {
   Clock, CheckCircle2, PackageCheck, ArrowRight,
-  Building2, Package, Handshake, ClipboardCheck
+  Building2, Package, Handshake, ClipboardCheck, X, Image as ImageIcon, AlertCircle
 } from 'lucide-react';
-import { formatTanggal, formatRentang } from '../../services/api';
+import { formatTanggal, formatRentang, resolveApiAssetUrl } from '../../services/api';
 import InspeksiPengembalianModal from './InspeksiPengembalianModal';
 
 export default function SirkulasiOperasional({
@@ -17,6 +17,9 @@ export default function SirkulasiOperasional({
 }) {
   const [filterTab, setFilterTab] = useState('ALL'); // 'ALL' | 'VERIFIKASI' | 'SERAH_TERIMA' | 'DIPINJAM' | 'BOOKING'
   const [inspeksiTarget, setInspeksiTarget] = useState(null);
+  const [serahTarget, setSerahTarget] = useState(null);
+  const [submittingSerah, setSubmittingSerah] = useState(false);
+  const [previewFotoUrl, setPreviewFotoUrl] = useState('');
 
   // Hitung statistik sirkulasi
   const stats = useMemo(() => {
@@ -326,25 +329,49 @@ export default function SirkulasiOperasional({
                         )}
 
                         {isBarang && row.status === 'DISETUJUI' && (
-                          <button
-                            type="button"
-                            onClick={() => onSerahTerima(raw.id)}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-2xs transition cursor-pointer"
-                          >
-                            <Handshake size={14} />
-                            Serah Terima
-                          </button>
+                          <div className="inline-flex items-center gap-2">
+                            <span
+                              className={`text-[10px] font-bold px-2 py-1 rounded-lg border ${
+                                raw.fotoSerahTerima
+                                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                  : 'bg-amber-50 text-amber-700 border-amber-200'
+                              }`}
+                            >
+                              {raw.fotoSerahTerima ? 'Foto Siap' : 'Belum Foto'}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => setSerahTarget(raw)}
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-2xs transition cursor-pointer"
+                            >
+                              <Handshake size={14} />
+                              Serah Terima
+                            </button>
+                          </div>
                         )}
 
                         {isBarang && row.status === 'DIPINJAM' && (
-                          <button
-                            type="button"
-                            onClick={() => setInspeksiTarget(raw)}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold shadow-2xs transition cursor-pointer"
-                          >
-                            <ClipboardCheck size={14} />
-                            Proses Kembali
-                          </button>
+                          <div className="inline-flex items-center gap-2">
+                            {raw.fotoSerahTerima && (
+                              <button
+                                type="button"
+                                onClick={() => setPreviewFotoUrl(resolveApiAssetUrl(raw.fotoSerahTerima))}
+                                className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer"
+                                title="Lihat foto serah terima"
+                              >
+                                <ImageIcon size={14} />
+                                Foto
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => setInspeksiTarget(raw)}
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold shadow-2xs transition cursor-pointer"
+                            >
+                              <ClipboardCheck size={14} />
+                              Proses Kembali
+                            </button>
+                          </div>
                         )}
                       </td>
                     </tr>
@@ -357,7 +384,142 @@ export default function SirkulasiOperasional({
       </div>
 
       {/* ========================================================= */}
-      {/* 5. MODAL INSPEKSI PENGEMBALIAN FISIK                      */}
+      {/* 5. MODAL SERAH TERIMA & FOTO BUKTI                        */}
+      {/* ========================================================= */}
+      {serahTarget && (
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden">
+            <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+              <div>
+                <h3 className="text-base font-extrabold text-slate-900">Serah Terima Barang</h3>
+                <p className="text-xs text-slate-500">
+                  Cocokkan kode peminjaman &amp; lampirkan foto bersama peminjam
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSerahTarget(null)}
+                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-4 text-xs">
+              <div className="p-3.5 rounded-2xl bg-indigo-50/80 border border-indigo-200/80 flex items-center justify-between">
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700 block">
+                    Kode Peminjaman
+                  </span>
+                  <span className="font-mono text-base font-black text-indigo-950">
+                    {serahTarget.id}
+                  </span>
+                </div>
+                <div className="text-right">
+                  <span className="font-bold text-slate-900 block">{serahTarget.namaMahasiswa}</span>
+                  <span className="text-slate-500">{serahTarget.nim}</span>
+                </div>
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+                <span className="text-[11px] font-bold text-slate-500 uppercase block">Barang Diserahkan</span>
+                {(serahTarget.items || []).map((it, i) => (
+                  <div key={i} className="flex justify-between font-semibold text-slate-800">
+                    <span>{it.namaBarang} ({it.kodeBarang})</span>
+                    <span>{it.jumlah} unit</span>
+                  </div>
+                ))}
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-2">
+                  Foto Bukti dari Mahasiswa (Bersama Pak Ridwan)
+                </label>
+                {serahTarget.fotoSerahTerima ? (
+                  <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-2.5">
+                    <img
+                      src={resolveApiAssetUrl(serahTarget.fotoSerahTerima)}
+                      alt="Foto bukti serah terima dari mahasiswa"
+                      className="w-full max-h-56 object-contain rounded-xl border border-slate-200 bg-white"
+                    />
+                    <p className="text-[11px] font-semibold text-emerald-700 mt-2">
+                      Foto bukti sudah diunggah mahasiswa. Silakan konfirmasi serah terima.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 flex items-start gap-2.5 text-amber-900">
+                    <AlertCircle size={18} className="text-amber-600 shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-bold">Mahasiswa belum mengunggah foto bukti</p>
+                      <p className="text-[11px] text-amber-800 mt-0.5">
+                        Minta mahasiswa membuka menu <b>Riwayat → Detail</b> pada kode <b>{serahTarget.id}</b> untuk mengirim foto bersama Pak Ridwan terlebih dahulu.
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setSerahTarget(null)}
+                className="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold hover:bg-slate-100 cursor-pointer"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                disabled={!serahTarget.fotoSerahTerima || submittingSerah}
+                onClick={async () => {
+                  setSubmittingSerah(true);
+                  try {
+                    await onSerahTerima(serahTarget.id);
+                    setSerahTarget(null);
+                  } finally {
+                    setSubmittingSerah(false);
+                  }
+                }}
+                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white text-xs font-bold shadow-xs cursor-pointer transition"
+              >
+                {submittingSerah ? 'Menyimpan...' : 'Konfirmasi Serah Terima'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL PREVIEW FOTO SERAH TERIMA */}
+      {previewFotoUrl && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setPreviewFotoUrl('')}
+        >
+          <div
+            className="bg-white rounded-3xl p-4 max-w-lg w-full shadow-2xl border border-slate-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-3">
+              <h4 className="text-sm font-extrabold text-slate-900">Bukti Foto Serah Terima</h4>
+              <button
+                type="button"
+                onClick={() => setPreviewFotoUrl('')}
+                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <img
+              src={previewFotoUrl}
+              alt="Bukti Serah Terima"
+              className="w-full max-h-[70vh] object-contain rounded-2xl border border-slate-100 bg-slate-50"
+            />
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================= */}
+      {/* 6. MODAL INSPEKSI PENGEMBALIAN FISIK                      */}
       {/* ========================================================= */}
       {inspeksiTarget && (
         <InspeksiPengembalianModal

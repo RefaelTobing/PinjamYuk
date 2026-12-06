@@ -10,6 +10,9 @@ import sipinjam.exception.AturanDilanggarException;
 import sipinjam.model.*;
 
 import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.*;
 
@@ -41,6 +44,8 @@ public class PeminjamanHandler implements HttpHandler {
                 } else {
                     HttpHelper.kirimError(exchange, 405, "Method tidak diizinkan", "METHOD_NOT_ALLOWED");
                 }
+            } else if (path.startsWith("/api/peminjaman/") && path.endsWith("/foto") && "GET".equals(method)) {
+                kirimFotoSerahTerima(exchange, path);
             } else if (path.startsWith("/api/peminjaman/") && "POST".equals(method)) {
                 prosesAksi(exchange, path);
             } else {
@@ -194,8 +199,22 @@ public class PeminjamanHandler implements HttpHandler {
             String catatan = req.get("catatan") != null ? req.get("catatan").toString().trim() : "";
             konteks.getLayanan().verifikasiPetugas(p, setuju, catatan);
             HttpHelper.kirimSukses(exchange, 200, setuju ? "Pengajuan disetujui petugas" : "Pengajuan ditolak petugas", petakanPeminjaman(p));
+        } else if ("unggah-foto".equalsIgnoreCase(aksi) || "foto".equalsIgnoreCase(aksi)) {
+            String fotoData = req.get("fotoSerahTerima") != null ? req.get("fotoSerahTerima").toString().trim() : "";
+            if (fotoData.isEmpty()) {
+                HttpHelper.kirimError(exchange, 400, "Foto bukti serah terima wajib dilampirkan", "VALIDATION_ERROR");
+                return;
+            }
+            String namaBerkas = simpanFotoBukti(p.getId(), fotoData);
+            konteks.getLayanan().simpanFotoBukti(p, namaBerkas);
+            HttpHelper.kirimSukses(exchange, 200, "Foto bukti serah terima berhasil diunggah", petakanPeminjaman(p));
         } else if ("serah-terima".equalsIgnoreCase(aksi)) {
-            konteks.getLayanan().serahTerima(p);
+            String fotoData = req.get("fotoSerahTerima") != null ? req.get("fotoSerahTerima").toString().trim() : "";
+            String namaBerkas = "";
+            if (!fotoData.isEmpty()) {
+                namaBerkas = simpanFotoBukti(p.getId(), fotoData);
+            }
+            konteks.getLayanan().serahTerima(p, namaBerkas);
             HttpHelper.kirimSukses(exchange, 200, "Serah terima barang berhasil dicatat, status berubah jadi DIPINJAM", petakanPeminjaman(p));
         } else if ("pengembalian".equalsIgnoreCase(aksi)) {
             String tglKembaliStr = req.get("tanggalKembali") != null ? req.get("tanggalKembali").toString().trim() : "";
@@ -243,6 +262,8 @@ public class PeminjamanHandler implements HttpHandler {
         map.put("catatanPetugas", p.getCatatanPetugas());
         map.put("idPembina", p.getIdPembina());
         map.put("butuhPembina", p.butuhPersetujuanPembina());
+        map.put("fotoSerahTerima", (p.getFotoSerahTerima() != null && !p.getFotoSerahTerima().isEmpty())
+                ? "/api/peminjaman/" + p.getId() + "/foto" : "");
 
         List<Map<String, Object>> items = new ArrayList<Map<String, Object>>();
         for (DetailPeminjaman d : p.getDetail()) {
@@ -266,5 +287,48 @@ public class PeminjamanHandler implements HttpHandler {
         }
 
         return map;
+    }
+
+    private String simpanFotoBukti(String idPeminjaman, String dataUrl) throws IOException {
+        String ekstensi = ".jpg";
+        String base64 = dataUrl;
+        int koma = dataUrl.indexOf(',');
+        if (koma >= 0) {
+            String header = dataUrl.substring(0, koma).toLowerCase();
+            if (header.contains("image/png")) {
+                ekstensi = ".png";
+            }
+            base64 = dataUrl.substring(koma + 1);
+        }
+        byte[] bytes = Base64.getDecoder().decode(base64.replaceAll("\\s+", ""));
+        Path dirBukti = konteks.getPenyimpanan().getFolder().resolve("bukti");
+        Files.createDirectories(dirBukti);
+        String namaFile = idPeminjaman + ekstensi;
+        Files.write(dirBukti.resolve(namaFile), bytes);
+        return namaFile;
+    }
+
+    private void kirimFotoSerahTerima(HttpExchange exchange, String path) throws IOException {
+        String sub = path.substring("/api/peminjaman/".length(), path.length() - "/foto".length());
+        String id = sub.trim();
+        Peminjaman p = konteks.getRepoPeminjaman().cari(id);
+        if (p == null || p.getFotoSerahTerima() == null || p.getFotoSerahTerima().isEmpty()) {
+            HttpHelper.kirimError(exchange, 404, "Foto serah terima tidak ditemukan", "NOT_FOUND");
+            return;
+        }
+        Path file = konteks.getPenyimpanan().getFolder().resolve("bukti").resolve(p.getFotoSerahTerima());
+        if (!Files.exists(file)) {
+            HttpHelper.kirimError(exchange, 404, "Berkas foto serah terima tidak ditemukan", "NOT_FOUND");
+            return;
+        }
+        byte[] bytes = Files.readAllBytes(file);
+        String contentType = p.getFotoSerahTerima().toLowerCase().endsWith(".png") ? "image/png" : "image/jpeg";
+        HttpHelper.pasangCors(exchange);
+        exchange.getResponseHeaders().set("Content-Type", contentType);
+        exchange.sendResponseHeaders(200, bytes.length);
+        try (OutputStream os = exchange.getResponseBody()) {
+            os.write(bytes);
+            os.flush();
+        }
     }
 }

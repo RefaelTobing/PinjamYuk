@@ -50,17 +50,18 @@ public class AuthHandler implements HttpHandler {
         String body = HttpHelper.bacaBody(exchange);
         Map<String, Object> req = Json.parseObject(body);
 
-        String username = req.get("username") != null ? req.get("username").toString().trim() : "";
+        String username = req.get("username") != null ? req.get("username").toString().trim()
+                : (req.get("nim") != null ? req.get("nim").toString().trim() : "");
         String password = req.get("password") != null ? req.get("password").toString().trim() : "";
 
         if (username.isEmpty() || password.isEmpty()) {
-            HttpHelper.kirimError(exchange, 400, "Username dan kata sandi wajib diisi", "BAD_REQUEST");
+            HttpHelper.kirimError(exchange, 400, "NIM / Username dan kata sandi wajib diisi", "BAD_REQUEST");
             return;
         }
 
         Pengguna pengguna = konteks.getRepoPengguna().login(username, password);
         if (pengguna == null) {
-            HttpHelper.kirimError(exchange, 401, "Username atau kata sandi tidak cocok", "AUTH_GAGAL");
+            HttpHelper.kirimError(exchange, 401, "NIM / Username atau kata sandi tidak cocok", "AUTH_GAGAL");
             return;
         }
 

@@ -30,9 +30,21 @@ public class RepositoriPengguna {
         return null;
     }
 
-    /** Mengembalikan null bila username tidak ada atau kata sandi salah. */
-    public Pengguna login(String username, String password) {
-        Pengguna pengguna = cariUsername(username);
+    public Mahasiswa cariNim(String nim) {
+        for (Pengguna pengguna : daftar) {
+            if (pengguna instanceof Mahasiswa && ((Mahasiswa) pengguna).getNim().equalsIgnoreCase(nim)) {
+                return (Mahasiswa) pengguna;
+            }
+        }
+        return null;
+    }
+
+    /** Mengembalikan null bila username/NIM tidak ada atau kata sandi salah. */
+    public Pengguna login(String identifier, String password) {
+        Pengguna pengguna = cariUsername(identifier);
+        if (pengguna == null) {
+            pengguna = cariNim(identifier);
+        }
         if (pengguna != null && pengguna.cekPassword(password)) {
             return pengguna;
         }

@@ -2,9 +2,9 @@ package sipinjam.aturan;
 
 import sipinjam.exception.AturanDilanggarException;
 
-/** R5: barang maksimal tujuh hari, ruangan minimal satu jam dan maksimal empat jam. */
+/** R5: barang maksimal empat hari, ruangan minimal satu jam dan maksimal empat jam. */
 public class AturanDurasiMaksimal implements AturanPeminjaman {
-    private static final int MAKS_HARI = 7;
+    private static final int MAKS_HARI = 4;
     private static final int MAKS_JAM = 4;
     private static final int MIN_JAM = 1;
 

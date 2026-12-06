@@ -273,7 +273,7 @@ public class PenyimpananData {
                     PemisahBaris.tanggal(p.getTanggalMulai()),
                     PemisahBaris.tanggal(p.getTanggalSelesai()),
                     p.getStatus().name(), p.getIdPembina(), p.getCatatanPetugas(),
-                    tanggalKembali, lunas));
+                    tanggalKembali, lunas, p.getFotoSerahTerima()));
         }
         return baris;
     }
@@ -309,6 +309,9 @@ public class PenyimpananData {
                         PemisahBaris.keTanggal(k[5]), k[2]);
                 p.setIdPembina(k[7]);
                 p.setCatatanPetugas(k[8]);
+                if (k.length > 11) {
+                    p.setFotoSerahTerima(k[11]);
+                }
                 StatusPeminjaman status = StatusPeminjaman.valueOf(k[6].trim());
                 if (status != StatusPeminjaman.DIAJUKAN) {
                     p.ubahStatus(StatusPeminjaman.DISETUJUI);
@@ -429,19 +432,24 @@ public class PenyimpananData {
                 "220411100001", "D3 Teknik Informatika", "081234567890", true));
         repoPengguna.tambah(new Mahasiswa("U004", "Rekan Satu Tim", "mahasiswa2", "mahasiswa123",
                 "220411100002", "D3 Teknik Informatika", "081234567891", true));
+        repoPengguna.tambah(new Mahasiswa("U005", "Refael Halomoan L. Tobing", "3125521015", "Halomoan08",
+                "3125521015", "D3 Teknik Informatika", "-", true));
+        repoPengguna.tambah(new Mahasiswa("U006", "Satriatama Bisma Yodha", "3125521025", "mahasiswa123",
+                "3125521025", "D3 Teknik Informatika", "-", true));
+        repoPengguna.tambah(new Mahasiswa("U007", "Muhammad Luthfan Zhafirin", "3125521026", "mahasiswa321",
+                "3125521026", "D3 Teknik Informatika", "-", true));
 
         repoBarang.tambah(new BarangElektronik("MMB-01", "Kamera Mirrorless", mmb, 2, 8500000, true));
         repoBarang.tambah(new BarangFurnitur("MMB-02", "Tripod Video", mmb, 2, 750000, false));
         repoBarang.tambah(new BarangElektronik("MMB-03", "LED Lighting", mmb, 2, 1200000, false));
         repoBarang.tambah(new BarangElektronik("MMB-04", "Wireless Microphone", mmb, 4, 1500000, true));
         repoBarang.tambah(new BarangElektronik("MMB-05", "Capture Card", mmb, 4, 950000, false));
-        repoBarang.tambah(new BarangElektronik("MMB-06", "Proyektor MMB", mmb, 5, 6500000, true));
+        repoBarang.tambah(new BarangElektronik("MMB-06", "Proyektor", mmb, 5, 6500000, true));
 
         repoBarang.tambah(new AlatLaboratorium("TI-01", "Mikrotik", ti, 9, 1800000, true));
         repoBarang.tambah(new AlatLaboratorium("TI-02", "Kabel LAN", ti, 30, 50000, false));
         repoBarang.tambah(new AlatLaboratorium("TI-03", "Crimping Tool", ti, 5, 250000, false));
         repoBarang.tambah(new BarangFurnitur("TI-04", "Kabel HDMI", ti, 10, 120000, false));
-        repoBarang.tambah(new BarangElektronik("TI-05", "Projector TI", ti, 5, 6500000, true));
 
         repoBarang.tambah(new Ruangan("PSDKU-LA.L-104", "Laboratorium Pemrograman", ruang, 30,
                 "Lantai 1, PC Praktikum, Proyektor, AC, Whiteboard"));

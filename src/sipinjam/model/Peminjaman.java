@@ -18,6 +18,7 @@ public class Peminjaman {
     private StatusPeminjaman status;
     private String catatanPetugas;
     private String idPembina;
+    private String fotoSerahTerima;
     private Pengembalian pengembalian;
 
     public Peminjaman(String id, Mahasiswa pemohon, LocalDate tanggalPengajuan,
@@ -41,6 +42,7 @@ public class Peminjaman {
         this.status = StatusPeminjaman.DIAJUKAN;
         this.catatanPetugas = "";
         this.idPembina = "";
+        this.fotoSerahTerima = "";
         this.pengembalian = null;
     }
 
@@ -165,6 +167,14 @@ public class Peminjaman {
 
     public void setIdPembina(String idPembina) {
         this.idPembina = idPembina == null ? "" : idPembina;
+    }
+
+    public String getFotoSerahTerima() {
+        return fotoSerahTerima;
+    }
+
+    public void setFotoSerahTerima(String fotoSerahTerima) {
+        this.fotoSerahTerima = fotoSerahTerima == null ? "" : fotoSerahTerima.trim();
     }
 
     public Pengembalian getPengembalian() {

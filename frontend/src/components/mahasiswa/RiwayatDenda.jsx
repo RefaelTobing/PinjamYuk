@@ -1,9 +1,31 @@
 import React, { useState, useMemo } from 'react';
 import {
   Archive, Building2, Wallet, ArrowRight, XCircle,
-  AlertTriangle, X, Package, Receipt, CheckCircle2
+  AlertTriangle, X, Package, Receipt, CheckCircle2, KeyRound, Image as ImageIcon, Camera, Upload
 } from 'lucide-react';
-import { formatRupiah, formatTanggal, formatRentang } from '../../services/api';
+import { formatRupiah, formatTanggal, formatRentang, resolveApiAssetUrl } from '../../services/api';
+
+function compressImageToDataUrl(file, maxWidth = 900, quality = 0.78) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new window.Image();
+      img.onload = () => {
+        const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = () => reject(new Error('Gagal membaca gambar'));
+      img.src = ev.target.result;
+    };
+    reader.onerror = () => reject(new Error('Gagal membaca berkas'));
+    reader.readAsDataURL(file);
+  });
+}
 
 function getTodayStr() {
   return new Date().toISOString().split('T')[0];
@@ -134,13 +156,16 @@ export default function RiwayatDenda({
   peminjamanList = [],
   bookingList = [],
   onCancelPeminjaman,
-  onCancelBooking
+  onCancelBooking,
+  onUnggahFotoSerahTerima
 }) {
   const [filterTab, setFilterTab] = useState('ALL'); // 'ALL' | 'BARANG' | 'RUANGAN'
   const [detailModal, setDetailModal] = useState(null);
   const [dendaModal, setDendaModal] = useState(null);
   const [cancelConfirmModal, setCancelConfirmModal] = useState(null);
   const [cancelling, setCancelling] = useState(false);
+  const [fotoDraft, setFotoDraft] = useState('');
+  const [uploadingFoto, setUploadingFoto] = useState(false);
 
   // Hitung metrik untuk 3 Stat Cards
   const stats = useMemo(() => {
@@ -443,6 +468,31 @@ export default function RiwayatDenda({
                         <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-1 max-w-xs">
                           {raw.keperluan}
                         </p>
+                        {isBarang && raw.status === 'DISETUJUI' && (
+                          <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200/70">
+                              <KeyRound size={11} />
+                              Kode: {raw.id}
+                            </span>
+                            {raw.fotoSerahTerima ? (
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                                Foto Terkirim • Menunggu Petugas
+                              </span>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setFotoDraft('');
+                                  setDetailModal(trx);
+                                }}
+                                className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 px-2 py-0.5 rounded-md border border-amber-200 cursor-pointer"
+                              >
+                                <Camera size={11} />
+                                Upload Foto Bukti
+                              </button>
+                            )}
+                          </div>
+                        )}
                       </td>
 
                       {/* JADWAL */}
@@ -601,10 +651,116 @@ export default function RiwayatDenda({
                 </div>
               )}
 
+              {detailModal.type === 'BARANG' && detailModal.raw.status === 'DISETUJUI' && (
+                <div className="space-y-3">
+                  <div className="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-3">
+                    <div>
+                      <p className="text-[11px] font-bold uppercase text-indigo-700">
+                        Kode Peminjaman (Serah Terima)
+                      </p>
+                      <p className="text-[11px] text-indigo-900 mt-0.5">
+                        Tunjukkan kode ini ke Pak Ridwan, lalu unggah foto bersama Pak Ridwan di bawah ini.
+                      </p>
+                    </div>
+                    <span className="font-mono text-base font-black text-indigo-950 bg-white px-3 py-1.5 rounded-xl border border-indigo-200 shrink-0">
+                      {detailModal.raw.id}
+                    </span>
+                  </div>
+
+                  <div className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <p className="text-[11px] font-bold uppercase text-slate-700 flex items-center gap-1.5">
+                        <Camera size={13} className="text-indigo-600" />
+                        Foto Bukti Serah Terima (Mahasiswa + Pak Ridwan)
+                      </p>
+                      {detailModal.raw.fotoSerahTerima && (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+                          Sudah Terkirim
+                        </span>
+                      )}
+                    </div>
+
+                    <label className="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-indigo-400 rounded-xl p-3 cursor-pointer bg-white transition">
+                      <input
+                        type="file"
+                        accept="image/*"
+                        capture="environment"
+                        className="hidden"
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+                          try {
+                            const dataUrl = await compressImageToDataUrl(file);
+                            setFotoDraft(dataUrl);
+                          } catch {
+                            setFotoDraft('');
+                          }
+                        }}
+                      />
+                      {fotoDraft || detailModal.raw.fotoSerahTerima ? (
+                        <img
+                          src={fotoDraft || resolveApiAssetUrl(detailModal.raw.fotoSerahTerima)}
+                          alt="Foto Bukti Serah Terima"
+                          className="w-full max-h-48 object-cover rounded-lg border border-slate-200"
+                        />
+                      ) : (
+                        <div className="flex flex-col items-center gap-1 py-2 text-slate-500">
+                          <Upload size={20} className="text-indigo-500" />
+                          <span className="font-bold text-slate-700">Pilih / Ambil Foto Bersama Pak Ridwan</span>
+                          <span className="text-[10px] text-slate-400">Klik di sini untuk memilih foto (JPG/PNG)</span>
+                        </div>
+                      )}
+                    </label>
+
+                    {fotoDraft && onUnggahFotoSerahTerima && (
+                      <button
+                        type="button"
+                        disabled={uploadingFoto}
+                        onClick={async () => {
+                          setUploadingFoto(true);
+                          try {
+                            const updated = await onUnggahFotoSerahTerima(detailModal.raw.id, fotoDraft);
+                            if (updated) {
+                              setDetailModal({ ...detailModal, raw: updated });
+                              setFotoDraft('');
+                            }
+                          } finally {
+                            setUploadingFoto(false);
+                          }
+                        }}
+                        className="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white text-xs font-bold shadow-xs cursor-pointer transition"
+                      >
+                        {uploadingFoto ? 'Mengirim Foto...' : 'Kirim Foto Bukti ke Petugas'}
+                      </button>
+                    )}
+
+                    {!fotoDraft && detailModal.raw.fotoSerahTerima && (
+                      <p className="text-[11px] text-emerald-700 font-medium">
+                        Foto sudah dikirim. Menunggu Petugas Sarpras mengonfirmasi Serah Terima.
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+
               {detailModal.raw.catatanPetugas && (
                 <div className="p-3 rounded-xl bg-blue-50/70 border border-blue-200 text-blue-900">
                   <p className="text-[11px] font-bold uppercase mb-0.5">Catatan Verifikator</p>
                   <p className="font-medium">{detailModal.raw.catatanPetugas}</p>
+                </div>
+              )}
+
+              {detailModal.type === 'BARANG' && detailModal.raw.fotoSerahTerima && (
+                <div className="p-3 rounded-2xl border border-slate-200 bg-slate-50/70">
+                  <p className="text-[11px] font-bold uppercase text-slate-600 mb-2 flex items-center gap-1.5">
+                    <ImageIcon size={13} className="text-indigo-600" />
+                    Bukti Foto Serah Terima
+                  </p>
+                  <img
+                    src={resolveApiAssetUrl(detailModal.raw.fotoSerahTerima)}
+                    alt="Bukti Serah Terima"
+                    className="w-full max-h-56 object-cover rounded-xl border border-slate-200 bg-white"
+                  />
                 </div>
               )}
             </div>

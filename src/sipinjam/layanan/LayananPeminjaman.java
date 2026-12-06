@@ -116,9 +116,27 @@ public class LayananPeminjaman {
         simpan();
     }
 
+    public void simpanFotoBukti(Peminjaman peminjaman, String fotoSerahTerima) throws AksesDitolakException {
+        if (peminjaman.getStatus() != StatusPeminjaman.DISETUJUI) {
+            throw new AksesDitolakException("Foto bukti hanya dapat diunggah saat pengajuan berstatus disetujui");
+        }
+        if (fotoSerahTerima == null || fotoSerahTerima.trim().isEmpty()) {
+            throw new IllegalArgumentException("Foto bukti serah terima wajib dilampirkan");
+        }
+        peminjaman.setFotoSerahTerima(fotoSerahTerima.trim());
+        simpan();
+    }
+
     public void serahTerima(Peminjaman peminjaman) throws AksesDitolakException {
+        serahTerima(peminjaman, "");
+    }
+
+    public void serahTerima(Peminjaman peminjaman, String fotoSerahTerima) throws AksesDitolakException {
         if (peminjaman.getStatus() != StatusPeminjaman.DISETUJUI) {
             throw new AksesDitolakException("Barang hanya dapat diserahkan setelah pengajuan disetujui");
+        }
+        if (fotoSerahTerima != null && !fotoSerahTerima.trim().isEmpty()) {
+            peminjaman.setFotoSerahTerima(fotoSerahTerima.trim());
         }
         peminjaman.ubahStatus(StatusPeminjaman.DIPINJAM);
         simpan();

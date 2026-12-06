@@ -31,7 +31,7 @@ export default function CartDrawer({
     return days >= 0 ? Math.max(1, days) : -1;
   }, [tglMulai, tglSelesai]);
 
-  const isDurationValid = durasiHari >= 1 && durasiHari <= 7;
+  const isDurationValid = durasiHari >= 1 && durasiHari <= 4;
   const isMahasiswaAktif = user?.statusAktif !== false;
   const isKuotaTersedia = activeLoanCount < 2;
   const isBebasDenda = totalUnpaidFines <= 0;
@@ -136,7 +136,7 @@ export default function CartDrawer({
               <div className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 flex items-start gap-2 text-xs text-rose-700 font-medium">
                 <AlertCircle size={15} className="shrink-0 mt-0.5" />
                 <span>
-                  Durasi peminjaman maksimal adalah 7 hari dan tanggal selesai harus setelah tanggal mulai.
+                  Durasi peminjaman maksimal adalah 4 hari dan tanggal selesai harus setelah tanggal mulai.
                 </span>
               </div>
             )}

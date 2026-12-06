@@ -13,13 +13,13 @@ const KATEGORI_RUANGAN = [
 ];
 
 const GAMBAR_RUANGAN = {
-  'PSDKU-LA.L-104': '/images/ruangan/lab-pemrograman.jpg',
-  'PSDKU-LA.L-105': '/images/ruangan/lab-multimedia.jpg',
-  'PSDKU-LA.L-205': '/images/ruangan/lab-jaringan.svg',
-  'PSDKU-LA.S-204': '/images/ruangan/studio-multimedia.svg',
-  'PSDKU-LA.K-201': '/images/ruangan/kelas-k201.svg',
-  'PSDKU-LA.K-202': '/images/ruangan/kelas-k202.svg',
-  'PSDKU-LA.K-203': '/images/ruangan/kelas-k203.svg'
+  'PSDKU-LA.L-104': '/images/ruangan/104.jpeg',
+  'PSDKU-LA.L-105': '/images/ruangan/105.jpeg',
+  'PSDKU-LA.L-205': '/images/ruangan/205.jpeg',
+  'PSDKU-LA.S-204': '/images/ruangan/204.jpeg',
+  'PSDKU-LA.K-201': '/images/ruangan/201.jpeg',
+  'PSDKU-LA.K-202': '/images/ruangan/202.jpeg',
+  'PSDKU-LA.K-203': '/images/ruangan/203.jpeg'
 };
 
 const JADWAL_KULIAH_TETAP = {
@@ -169,29 +169,84 @@ export default function BookingRuangan({
     setSelectedSlots([]);
   };
 
-  // Toggle seleksi slot jam dengan validasi urutan
+  // Pilih slot jam (mendukung klik rentang berurutan, maks. 4 jam)
   const handleSlotClick = (slot) => {
     if (slot.status === 'TERISI') return;
 
-    const exists = selectedSlots.some((s) => s.jamMulai === slot.jamMulai);
+    const sortedCurrent = [...selectedSlots].sort((a, b) => a.jamMulai.localeCompare(b.jamMulai));
+    const exists = sortedCurrent.some((s) => s.jamMulai === slot.jamMulai);
 
     if (exists) {
-      // Hapus slot
-      setSelectedSlots(selectedSlots.filter((s) => s.jamMulai !== slot.jamMulai));
-    } else {
-      // Batasi maksimal 6 jam
-      if (selectedSlots.length >= 6) {
-        showToast('Batas maksimal booking adalah 6 jam berturut-turut dalam satu hari', 'error');
+      if (sortedCurrent.length === 1) {
+        setSelectedSlots([]);
         return;
       }
-
-      // Tambahkan slot baru dan urutkan
-      const updated = [...selectedSlots, slot].sort((a, b) => 
-        a.jamMulai.localeCompare(b.jamMulai)
-      );
-      setSelectedSlots(updated);
+      if (slot.jamMulai === sortedCurrent[0].jamMulai) {
+        setSelectedSlots(sortedCurrent.slice(1));
+        return;
+      }
+      if (slot.jamMulai === sortedCurrent[sortedCurrent.length - 1].jamMulai) {
+        setSelectedSlots(sortedCurrent.slice(0, -1));
+        return;
+      }
+      setSelectedSlots([slot]);
+      return;
     }
+
+    if (sortedCurrent.length === 0) {
+      setSelectedSlots([slot]);
+      return;
+    }
+
+    // Cek apakah klik bersebelahan dengan rentang saat ini
+    const first = sortedCurrent[0];
+    const last = sortedCurrent[sortedCurrent.length - 1];
+    if (slot.jamSelesai === first.jamMulai || slot.jamMulai === last.jamSelesai) {
+      if (sortedCurrent.length >= 4) {
+        showToast('Batas maksimal booking adalah 4 jam berturut-turut dalam satu hari', 'error');
+        return;
+      }
+      const updated = [...sortedCurrent, slot].sort((a, b) => a.jamMulai.localeCompare(b.jamMulai));
+      setSelectedSlots(updated);
+      return;
+    }
+
+    // Jika baru memilih 1 slot dan klik slot lain, coba pilih rentang di antaranya
+    if (sortedCurrent.length === 1) {
+      const idxA = jadwalSlots.findIndex((s) => s.jamMulai === first.jamMulai);
+      const idxB = jadwalSlots.findIndex((s) => s.jamMulai === slot.jamMulai);
+      if (idxA !== -1 && idxB !== -1) {
+        const startIdx = Math.min(idxA, idxB);
+        const endIdx = Math.max(idxA, idxB);
+        const range = jadwalSlots.slice(startIdx, endIdx + 1);
+
+        if (range.length > 4) {
+          showToast('Batas maksimal booking adalah 4 jam berturut-turut dalam satu hari', 'error');
+          return;
+        }
+        if (range.some((s) => s.status === 'TERISI')) {
+          showToast('Rentang waktu melewati jam yang sudah terisi, silakan pilih jam lain', 'error');
+          return;
+        }
+        setSelectedSlots(range);
+        return;
+      }
+    }
+
+    // Jika tidak berurutan, mulai pilihan baru dari slot yang diklik
+    setSelectedSlots([slot]);
   };
+
+  const slotGroups = useMemo(() => {
+    const pagi = jadwalSlots.filter((s) => (s.jamMulai || '') < '12:00');
+    const siang = jadwalSlots.filter((s) => (s.jamMulai || '') >= '12:00' && (s.jamMulai || '') < '17:00');
+    const malam = jadwalSlots.filter((s) => (s.jamMulai || '') >= '17:00');
+    return [
+      { key: 'pagi', label: 'Pagi (07.00 – 12.00)', items: pagi },
+      { key: 'siang', label: 'Siang (12.00 – 17.00)', items: siang },
+      { key: 'malam', label: 'Sore & Malam (17.00 – 21.00)', items: malam }
+    ].filter((g) => g.items.length > 0);
+  }, [jadwalSlots]);
 
   // Hitung jam mulai dan jam selesai dari slot yang dipilih
   const timeSummary = useMemo(() => {
@@ -633,21 +688,21 @@ export default function BookingRuangan({
       </div>
 
       {/* ========================================================= */}
-      {/* 4. GRID VISUALISASI 14 SLOT JAM (07.00 - 21.00 WIB)       */}
+      {/* 4. PAPAN PILIHAN JAM OPERASIONAL (07.00 - 21.00 WIB)      */}
       {/* ========================================================= */}
       <div className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-7 shadow-xs mb-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-5 border-b border-slate-100 gap-2">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-4 mb-5 border-b border-slate-100 gap-3">
           <div>
             <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
-              3. Papan Ketersediaan 14 Slot Jam (07.00 – 21.00 WIB)
+              3. Pilih Jam Pemakaian (07.00 – 21.00 WIB)
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Ruangan: <b>{selectedRuangan?.nama || 'Pilih Ruangan'}</b> • Tanggal: <b>{formatTanggal(tglBooking)}</b>
+              Ruangan: <b>{selectedRuangan?.nama || 'Pilih Ruangan'}</b> • Tanggal: <b>{formatTanggal(tglBooking)}</b> • Maksimal <b>4 jam</b> berurutan
             </p>
           </div>
 
           {/* Legenda Warna Slot */}
-          <div className="flex items-center gap-3 text-xs">
+          <div className="flex flex-wrap items-center gap-3 text-xs">
             <div className="flex items-center gap-1.5">
               <span className="w-3 h-3 rounded-md bg-emerald-100 border border-emerald-300"></span>
               <span className="text-slate-600">Tersedia</span>
@@ -657,63 +712,103 @@ export default function BookingRuangan({
               <span className="text-slate-600">Dipilih</span>
             </div>
             <div className="flex items-center gap-1.5">
+              <span className="w-3 h-3 rounded-md bg-rose-100 border border-rose-300"></span>
+              <span className="text-rose-700">Kuliah Tetap</span>
+            </div>
+            <div className="flex items-center gap-1.5">
               <span className="w-3 h-3 rounded-md bg-slate-200 border border-slate-300"></span>
-              <span className="text-slate-400">Terisi / Bentrok</span>
+              <span className="text-slate-500">Dibooking</span>
             </div>
           </div>
         </div>
 
-        {/* 14 Slots Grid (7 Kolom pada Desktop) */}
         {loadingJadwal ? (
-          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3 py-6">
-            {Array.from({ length: 14 }).map((_, i) => (
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 py-4">
+            {Array.from({ length: 10 }).map((_, i) => (
               <div key={i} className="h-20 bg-slate-100 rounded-2xl animate-pulse"></div>
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3">
-            {jadwalSlots.map((s, idx) => {
-              const isTerisi = s.status === 'TERISI';
-              const isKuliahTetap = s.statusBooking === 'JADWAL_KULIAH';
-              const isSelected = selectedSlots.some((sel) => sel.jamMulai === s.jamMulai);
+          <div className="space-y-5">
+            {slotGroups.map((group) => (
+              <div key={group.key}>
+                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                  {group.label}
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+                  {group.items.map((s) => {
+                    const isTerisi = s.status === 'TERISI';
+                    const isKuliahTetap = s.statusBooking === 'JADWAL_KULIAH';
+                    const isSelected = selectedSlots.some((sel) => sel.jamMulai === s.jamMulai);
 
-              return (
-                <button
-                  key={idx}
-                  type="button"
-                  disabled={isTerisi}
-                  title={s.keperluan || ''}
-                  onClick={() => handleSlotClick(s)}
-                  className={`p-3.5 rounded-2xl border text-center transition-all flex flex-col items-center justify-between min-h-[82px] cursor-pointer ${
-                    isTerisi
-                      ? 'bg-slate-100/90 border-slate-200/90 text-slate-400 cursor-not-allowed opacity-70 shadow-none'
-                      : isSelected
-                      ? 'bg-amber-300 border-amber-500 text-amber-950 shadow-md shadow-amber-400/25 ring-2 ring-amber-400/40'
-                      : 'bg-white border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 text-slate-800 shadow-2xs'
-                  }`}
-                >
-                  <span className={`text-[11px] font-bold tracking-tight ${isSelected ? 'text-amber-900' : 'text-slate-400'}`}>
-                    Slot {idx + 1}
-                  </span>
-                  <span className={`text-xs font-black tracking-tight ${isSelected ? 'text-amber-950' : 'text-slate-800'}`}>
-                    {s.jamMulai} - {s.jamSelesai}
-                  </span>
-                  <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                      isTerisi
-                        ? 'bg-slate-200 text-slate-600'
-                        : isSelected
-                        ? 'bg-amber-500 text-white'
-                        : 'bg-emerald-50 text-emerald-700 border border-emerald-200/60'
-                    }`}
-                  >
-                    {isKuliahTetap ? 'Kuliah Tetap' : isTerisi ? 'Terisi' : isSelected ? 'Dipilih' : 'Tersedia'}
-                  </span>
-                </button>
-              );
-            })}
+                    return (
+                      <button
+                        key={s.jamMulai}
+                        type="button"
+                        disabled={isTerisi}
+                        title={s.keperluan || (isKuliahTetap ? 'Jadwal Kuliah Tetap' : isTerisi ? 'Sudah dibooking' : 'Klik untuk memilih jam')}
+                        onClick={() => handleSlotClick(s)}
+                        className={`px-3 py-3 rounded-2xl border text-center transition-all flex flex-col items-center justify-center gap-1.5 min-h-[76px] ${
+                          isKuliahTetap
+                            ? 'bg-rose-50/70 border-rose-200/80 text-rose-400 cursor-not-allowed'
+                            : isTerisi
+                            ? 'bg-slate-100/90 border-slate-200/90 text-slate-400 cursor-not-allowed opacity-75'
+                            : isSelected
+                            ? 'bg-amber-300 border-amber-500 text-amber-950 shadow-md shadow-amber-400/20 ring-2 ring-amber-400/40 cursor-pointer'
+                            : 'bg-white border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 text-slate-800 shadow-2xs cursor-pointer'
+                        }`}
+                      >
+                        <span className={`text-sm font-extrabold tracking-tight ${
+                          isKuliahTetap ? 'text-rose-800/70' : isTerisi ? 'text-slate-500' : isSelected ? 'text-amber-950' : 'text-slate-900'
+                        }`}>
+                          {s.jamMulai} – {s.jamSelesai}
+                        </span>
+                        <span
+                          className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+                            isKuliahTetap
+                              ? 'bg-rose-100 text-rose-700 border border-rose-200/70'
+                              : isTerisi
+                              ? 'bg-slate-200 text-slate-600'
+                              : isSelected
+                              ? 'bg-amber-500 text-white'
+                              : 'bg-emerald-50 text-emerald-700 border border-emerald-200/60'
+                          }`}
+                        >
+                          {isKuliahTetap ? 'Kuliah Tetap' : isTerisi ? 'Dibooking' : isSelected ? 'Dipilih' : 'Tersedia'}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
         )}
+
+        {/* Ringkasan Pilihan Jam */}
+        <div className="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          {timeSummary ? (
+            <>
+              <div className="flex items-center gap-2 text-slate-700">
+                <Clock size={15} className="text-blue-600 shrink-0" />
+                <span>
+                  Jam dipilih: <b className="text-slate-900">{timeSummary.jamMulai} – {timeSummary.jamSelesai} WIB</b> ({timeSummary.durasiJam} jam)
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedSlots([])}
+                className="text-xs font-bold text-slate-500 hover:text-rose-600 self-start sm:self-auto cursor-pointer transition"
+              >
+                Reset Pilihan
+              </button>
+            </>
+          ) : (
+            <span className="text-slate-400">
+              Tip: Klik jam mulai lalu klik jam selesai (maksimal 4 jam berurutan) untuk memilih rentang waktu otomatis.
+            </span>
+          )}
+        </div>
       </div>
 
       {/* ========================================================= */}

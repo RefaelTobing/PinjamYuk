@@ -33,18 +33,26 @@ function getBarangIcon(barang, size = 26) {
 }
 
 const GAMBAR_BARANG = {
-  'MMB-01': '/images/barang/kamera-mirrorless.svg',
-  'MMB-02': '/images/barang/tripod-video.svg',
-  'MMB-03': '/images/barang/led-lighting.svg',
-  'MMB-04': '/images/barang/wireless-microphone.svg',
-  'MMB-05': '/images/barang/capture-card.svg',
-  'MMB-06': '/images/barang/proyektor-mmb.svg',
-  'TI-01': '/images/barang/mikrotik.svg',
-  'TI-02': '/images/barang/kabel-lan.svg',
-  'TI-03': '/images/barang/crimping-tool.svg',
-  'TI-04': '/images/barang/kabel-hdmi.svg',
-  'TI-05': '/images/barang/projector-ti.svg'
+  'MMB-01': '/images/barang/kamera.jpg',
+  'MMB-02': '/images/barang/tripod.jpg',
+  'MMB-03': '/images/barang/ledlighting.jpg',
+  'MMB-04': '/images/barang/wirelesmicrophone.png',
+  'MMB-05': '/images/barang/capturecard.jpg',
+  'MMB-06': '/images/barang/proyektor.png',
+  'TI-01': '/images/barang/mikrotik.png',
+  'TI-02': '/images/barang/kabella.jpg',
+  'TI-03': '/images/barang/crimpingtool.jpg',
+  'TI-04': '/images/barang/kabelhdmi.jpg'
 };
+
+function isSharedProyektor(b) {
+  return b?.kode === 'MMB-06' || (b?.nama || '').trim().toLowerCase() === 'proyektor';
+}
+
+function getKategoriLabelBarang(b) {
+  if (isSharedProyektor(b)) return 'Umum (MMB & TI)';
+  return b?.kategori || b?.jenis || 'Umum';
+}
 
 function addDaysStr(dateStr, days) {
   if (!dateStr) return '';
@@ -91,6 +99,7 @@ export default function KatalogInventaris({
     return barangList.filter((b) => {
       if (b.jenis === 'RUANGAN' || b.dikelolaPerSlot) return false;
       if (kategoriFilter !== 'ALL') {
+        if (isSharedProyektor(b)) return true;
         const matchKat = b.kategori?.toLowerCase() === kategoriFilter.toLowerCase();
         if (!matchKat) return false;
       }
@@ -120,8 +129,8 @@ export default function KatalogInventaris({
       if (showToast) showToast('Tanggal kembali tidak boleh sebelum tanggal mulai', 'error');
       return;
     }
-    if (durasi > 7) {
-      if (showToast) showToast('Durasi peminjaman barang maksimal 7 hari', 'error');
+    if (durasi > 4) {
+      if (showToast) showToast('Durasi peminjaman barang maksimal 4 hari', 'error');
       return;
     }
 
@@ -176,7 +185,7 @@ export default function KatalogInventaris({
 
         {/* Kartu Ringkasan Detail Barang */}
         <div className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-xs mb-8 flex flex-col md:flex-row gap-6 items-start">
-          <div className="w-full md:w-56 h-44 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-center shrink-0 relative overflow-hidden">
+          <div className="w-full md:w-56 aspect-square bg-white rounded-2xl border border-slate-100 flex items-center justify-center shrink-0 relative overflow-hidden">
             {selectedBarang.perluPersetujuan && (
               <span className="absolute top-3 right-3 z-10 bg-amber-50 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-amber-200">
                 Perlu Pembina
@@ -186,7 +195,7 @@ export default function KatalogInventaris({
               <img
                 src={GAMBAR_BARANG[selectedBarang.kode]}
                 alt={selectedBarang.nama}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain p-3"
               />
             ) : (
               <div className="w-16 h-16 bg-white rounded-2xl shadow-xs border border-slate-200/70 flex items-center justify-center">
@@ -201,7 +210,7 @@ export default function KatalogInventaris({
                 {selectedBarang.kode}
               </span>
               <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100">
-                {selectedBarang.kategori || selectedBarang.jenis}
+                {getKategoriLabelBarang(selectedBarang)}
               </span>
             </div>
             <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight mb-2">
@@ -279,7 +288,7 @@ export default function KatalogInventaris({
                 value={tglMulai}
                 onChange={(e) => {
                   const newStart = e.target.value;
-                  const maxEnd = addDaysStr(newStart, 7);
+                  const maxEnd = addDaysStr(newStart, 4);
                   let newEnd = tglSelesai < newStart ? newStart : tglSelesai;
                   if (newEnd > maxEnd) newEnd = maxEnd;
                   onDateChange(newStart, newEnd);
@@ -295,14 +304,14 @@ export default function KatalogInventaris({
                   Tanggal Batas Kembali
                 </label>
                 <span className="text-[11px] font-semibold text-blue-700">
-                  {Math.max(1, diffDays(tglMulai, tglSelesai))} hari (Maks. 7 hari)
+                  {Math.max(1, diffDays(tglMulai, tglSelesai))} hari (Maks. 4 hari)
                 </span>
               </div>
               <input
                 type="date"
                 value={tglSelesai}
                 min={tglMulai}
-                max={addDaysStr(tglMulai, 7)}
+                max={addDaysStr(tglMulai, 4)}
                 onChange={(e) => onDateChange(tglMulai, e.target.value)}
                 className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-600"
                 required
@@ -461,7 +470,7 @@ export default function KatalogInventaris({
                 className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs hover:border-blue-400 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group"
               >
                 <div>
-                  <div className="bg-slate-50 rounded-2xl h-40 flex items-center justify-center relative mb-4 border border-slate-100/80 overflow-hidden">
+                  <div className="bg-white rounded-2xl aspect-square w-full flex items-center justify-center relative mb-4 border border-slate-100/80 overflow-hidden">
                     {b.perluPersetujuan && (
                       <span className="absolute top-3 right-3 z-10 bg-amber-50 text-amber-800 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-amber-200/60 shadow-2xs">
                         Perlu Pembina
@@ -471,7 +480,7 @@ export default function KatalogInventaris({
                       <img
                         src={GAMBAR_BARANG[b.kode]}
                         alt={b.nama}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-300"
                       />
                     ) : (
                       <div className="w-14 h-14 bg-white rounded-2xl shadow-xs border border-slate-200/60 flex items-center justify-center group-hover:scale-105 transition-transform">
@@ -484,7 +493,7 @@ export default function KatalogInventaris({
                     {b.nama}
                   </h3>
                   <p className="text-xs font-semibold text-slate-400 mb-4">
-                    {b.kode} • {b.kategori || b.jenis || 'Umum'}
+                    {b.kode} • {getKategoriLabelBarang(b)}
                   </p>
 
                   <div className="space-y-1.5 text-xs mb-4">
